@@ -93,6 +93,26 @@ const MAHADBT_SCHEMES = [
   }
 ];
 
+const SEBC_NCL_DOCUMENT = {
+  id: "ncl",
+  name: "Non-Creamy Layer (NCL) Certificate",
+  rule: "Must be valid up to 31st March of current academic year."
+};
+
+function getRequiredDocuments(scheme, category) {
+  if (category !== "SEBC" || scheme.documents.some(document => document.id === "ncl")) {
+    return scheme.documents;
+  }
+
+  const incomeIndex = scheme.documents.findIndex(document => document.id === "income");
+  const insertAt = incomeIndex === -1 ? scheme.documents.length : incomeIndex;
+  return [
+    ...scheme.documents.slice(0, insertAt),
+    SEBC_NCL_DOCUMENT,
+    ...scheme.documents.slice(insertAt)
+  ];
+}
+
 // =========================================================
 // 2. TAB SWITCHER & MODULE 1 LOGIC
 // =========================================================
@@ -130,6 +150,7 @@ document.getElementById("eligibility-form").addEventListener("submit", function 
   const resultsBox = document.getElementById("wizard-results");
   resultsBox.classList.remove("hidden");
   localStorage.removeItem("matchedSchemes");
+  localStorage.removeItem("matchedCategory");
 
   if (admission === "MGMT") {
     resultsBox.innerHTML = `
@@ -160,6 +181,7 @@ document.getElementById("eligibility-form").addEventListener("submit", function 
 
   const incomeCapAmbiguous = matched.some(scheme => incomeRange.max > scheme.rules.maxIncome);
   localStorage.setItem("matchedSchemes", JSON.stringify(matched));
+  localStorage.setItem("matchedCategory", category);
 
   resultsBox.innerHTML = (incomeCapAmbiguous ? `
     <div class="alert-warn">
@@ -179,7 +201,7 @@ document.getElementById("eligibility-form").addEventListener("submit", function 
       <div style="margin-top:14px;">
         <h4 class="audit-label">Required Documents &amp; MahaDBT Rules</h4>
         <ul class="checklist">
-          ${scheme.documents.map(doc => `
+          ${getRequiredDocuments(scheme, category).map(doc => `
             <li class="checklist-item">
               <input type="checkbox" />
               <div>
@@ -514,6 +536,11 @@ function runCrossDocumentAudit() {
   if (!nclRequired) missing.push("Whether your scheme requires an NCL certificate");
   if (nclRequired === "yes" && !nclExpiry) missing.push("NCL expiry date");
 
+  const savedSchemes = JSON.parse(localStorage.getItem("matchedSchemes") || "[]");
+  const selectedCategory = localStorage.getItem("matchedCategory");
+  const nclRequiredByScheme = selectedCategory === "SEBC" ||
+    savedSchemes.some(scheme => scheme.documents.some(document => document.id === "ncl"));
+
   const reportBox = document.getElementById("audit-report-box");
   reportBox.classList.remove("hidden");
   if (missing.length > 0) {
@@ -594,7 +621,13 @@ function runCrossDocumentAudit() {
   setStatusBadge("badge-income", incomeOk, incomeOk ? "Authority/Date OK" : "Check Authority/Date");
 
   let nclOk = true;
-  if (nclRequired === "yes" && nclExpiry < today) {
+  if (nclRequired === "no" && nclRequiredByScheme) {
+    nclOk = false;
+    issues.push({
+      title: "Missing Required Non-Creamy Layer (NCL) Certificate",
+      detail: "The selected scheme requires an NCL certificate. Upload the required certificate and ensure it is valid for the current academic year."
+    });
+  } else if (nclRequired === "yes" && nclExpiry < today) {
     nclOk = false;
     issues.push({
       title: `Expired Non-Creamy Layer (NCL) Certificate (${nclExpiry})`,
@@ -640,6 +673,7 @@ function renderSyncedChecklist() {
   const container = document.getElementById("doccheck-checklist-container");
   const titleEl = document.getElementById("doccheck-scheme-title");
   const saved = JSON.parse(localStorage.getItem("matchedSchemes") || "[]");
+  const selectedCategory = localStorage.getItem("matchedCategory");
 
   if (saved.length === 0) {
     titleEl.textContent = "Standard MahaDBT Document Verification";
@@ -665,7 +699,7 @@ function renderSyncedChecklist() {
         <div class="synced-group">
           <div class="eyebrow" style="margin-bottom:8px;">${scheme.name}</div>
           <div class="stack-sm">
-            ${scheme.documents.map(d => `
+            ${getRequiredDocuments(scheme, selectedCategory).map(d => `
               <div class="synced-row">
                 <strong>${d.name}</strong>
                 <span class="card-subtitle" style="margin:0;">${d.rule}</span>
