@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MahaDBT Sahayak — Complete 3-Module App</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- jsPDF for client-side image-to-PDF conversion -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- Tesseract.js for client-side OCR preview -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1 class="brand-title">MahaDBT Sahayak</h1>
+        <p class="brand-subtitle">Scholarship Application Pre-Flight &amp; Co-Pilot</p>
+      </div>
+      <nav class="nav-tabs" aria-label="Primary modules">
+        <button type="button" onclick="switchTab('wizard')" id="tab-wizard" class="tab-btn is-active">1. Scheme Finder</button>
+        <button type="button" onclick="switchTab('doccheck')" id="tab-doccheck" class="tab-btn">2. Doc Pre-Flight</button>
+        <button type="button" onclick="switchTab('errors')" id="tab-errors" class="tab-btn">3. Error Decoder</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+
+    <!-- ========================================================= -->
+    <!-- MODULE 1: SCHEME ELIGIBILITY WIZARD                       -->
+    <!-- ========================================================= -->
+    <section id="view-wizard" class="stack-lg">
+      <div class="card">
+        <h2 class="card-title">Find Possible MahaDBT Schemes</h2>
+        <p class="card-subtitle">Enter your details for preliminary matches only. Verify current eligibility with the official scheme rules.</p>
+
+        <form id="eligibility-form" class="form-grid">
+          <div class="field">
+            <label for="input-category">Caste / Social Category</label>
+            <select id="input-category">
+              <option value="OPEN">Open / General</option>
+              <option value="EWS">EWS (Economically Weaker Section)</option>
+              <option value="SEBC">SEBC (Maratha Reservation)</option>
+              <option value="OBC">OBC</option>
+              <option value="VJNT">VJNT / NT</option>
+              <option value="SBC">SBC</option>
+              <option value="SC">SC</option>
+              <option value="ST">ST</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="input-income">Annual Family Income (₹)</label>
+            <select id="input-income" required>
+              <option value="" selected disabled>Select an income range</option>
+              <option value="under-100000">Below ₹1,00,000</option>
+              <option value="100000-250000">₹1,00,000 to ₹2,50,000</option>
+              <option value="250001-800000">₹2,50,001 to ₹8,00,000</option>
+              <option value="above-800000">Above ₹8,00,000</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="input-admission">Admission Mode</label>
+            <select id="input-admission">
+              <option value="CAP">CAP Round (Centralized Allotment)</option>
+              <option value="MGMT">Management / Institute Level / Spot</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="input-hostel">Accommodation Status</label>
+            <select id="input-hostel">
+              <option value="no">Day Scholar (Living at Home)</option>
+              <option value="yes">Hosteller / Renting PG outside hometown</option>
+            </select>
+          </div>
+
+          <div class="field-span-2">
+            <button type="submit" class="btn btn-primary btn-block btn-lg">
+              Find Possible Matches &amp; Generate Checklist
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="wizard-results" class="stack-md hidden"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 2: DOCUMENT PRE-FLIGHT CHECKER                     -->
+    <!-- ========================================================= -->
+    <section id="view-doccheck" class="stack-lg hidden">
+
+      <!-- Active Scheme Banner & Demo Trap Loader -->
+      <div class="card banner-card">
+        <div>
+          <span class="eyebrow">Pre-Flight Checklist</span>
+          <h2 id="doccheck-scheme-title" class="card-title">Standard MahaDBT Document Verification</h2>
+          <p class="card-subtitle">Auto-compresses photos into &lt; 256 KB PDFs &amp; checks cross-document name/expiry consistency.</p>
+        </div>
+        <div class="btn-row">
+          <button type="button" onclick="loadDemoScenario('trap')" class="btn btn-amber btn-sm">
+            ⚡ Load Demo: Trap Student (Mismatch + Expired)
+          </button>
+          <button type="button" onclick="loadDemoScenario('clean')" class="btn btn-emerald-soft btn-sm">
+            ✅ Load Demo: Clean Student
+          </button>
+        </div>
+      </div>
+
+      <!-- Tool 2A: Smart File Compressor & PDF Converter (< 256 KB) -->
+      <div class="card stack-md">
+        <div class="card-header-split">
+          <div>
+            <h3 class="section-title">1. MahaDBT &lt; 256 KB Auto-Compressor &amp; PDF Builder</h3>
+            <p class="card-subtitle">Upload an image to create a PDF targeting 256 KB or less. Check the downloaded file is still readable and meets your portal's current requirements.</p>
+          </div>
+          <span class="pill pill-indigo">100% In-Browser (No Data Uploaded)</span>
+        </div>
+
+        <div class="compressor-grid">
+          <div class="field">
+            <label for="compress-doc-type">Document Type</label>
+            <select id="compress-doc-type">
+              <option value="Income_Certificate">Income Certificate (PDF &lt; 256 KB)</option>
+              <option value="Aadhaar_Card">Aadhaar Card (PDF &lt; 256 KB)</option>
+              <option value="Domicile_Certificate">Domicile / LC (PDF &lt; 256 KB)</option>
+              <option value="CAP_Allotment">CAP Allotment Letter (PDF &lt; 256 KB)</option>
+              <option value="Marksheet_10th_12th">10th / 12th Marksheet (PDF &lt; 256 KB)</option>
+              <option value="Caste_NCL_Validity">Caste / NCL / Validity (PDF &lt; 256 KB)</option>
+              <option value="Applicant_Photo">Passport Photo (JPEG 5 KB – 20 KB)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="compress-file-input">Select Image File (JPG / PNG / WebP)</label>
+            <input type="file" id="compress-file-input" accept="image/*" class="file-input" />
+          </div>
+
+          <div class="field">
+            <button type="button" onclick="processAndCompressFile()" class="btn btn-primary btn-block">
+              Compress &amp; Run OCR Scan
+            </button>
+          </div>
+        </div>
+
+        <div id="compress-result-box" class="result-box hidden"></div>
+      </div>
+
+      <!-- Tool 2B: Cross-Document Name, Income & Expiry Audit -->
+      <div class="card stack-md">
+        <div class="card-header-split">
+          <div>
+            <h3 class="section-title">2. Cross-Document Name, Income &amp; Expiry Audit</h3>
+            <p class="card-subtitle">Self-check across your entered/OCR document values (no govt API verification). Catches initials, order &amp; spelling mismatches.</p>
+          </div>
+          <span class="pill pill-amber">Self-Check (Not Official ID Proof)</span>
+        </div>
+
+        <div class="audit-grid">
+          <!-- Doc 1: Aadhaar -->
+          <div class="audit-card">
+            <div class="audit-card-head">
+              <span class="audit-label">A. Aadhaar Card Details</span>
+              <div class="badge-group">
+                <span id="source-aadhaar" class="badge badge-muted">Manual</span>
+                <span id="badge-aadhaar" class="badge badge-neutral">Pending</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="audit-aadhaar-name">Full Name on Aadhaar</label>
+              <input type="text" id="audit-aadhaar-name" oninput="markSource('aadhaar', 'Typed')" placeholder="e.g., Shreyas Jayant Thorat" />
+            </div>
+            <div class="field">
+              <label for="audit-npci-status">Bank NPCI Aadhaar Seeding Status</label>
+              <select id="audit-npci-status">
+                <option value="unknown" selected>Not checked yet</option>
+                <option value="active">Active / Seeded (Verified on myAadhaar)</option>
+                <option value="inactive">Inactive / Not seeded</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Doc 2: 10th Marksheet / LC -->
+          <div class="audit-card">
+            <div class="audit-card-head">
+              <span class="audit-label">B. 10th Marksheet / Leaving Cert</span>
+              <div class="badge-group">
+                <span id="source-ssc" class="badge badge-muted">Manual</span>
+                <span id="badge-ssc" class="badge badge-neutral">Pending</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="audit-ssc-name">Full Name on SSC Marksheet</label>
+              <input type="text" id="audit-ssc-name" oninput="markSource('ssc', 'Typed')" placeholder="e.g., Thorat Shreyas Jayant" />
+            </div>
+            <div class="field">
+              <label for="audit-domicile">Maharashtra Domicile Proof</label>
+              <select id="audit-domicile">
+                <option value="" selected disabled>Select an answer</option>
+                <option value="yes">Domicile Cert OR LC shows Birthplace in MH</option>
+                <option value="no">Missing / Outside Maharashtra</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Doc 3: Income Certificate -->
+          <div class="audit-card">
+            <div class="audit-card-head">
+              <span class="audit-label">C. Family Income Certificate</span>
+              <span id="badge-income" class="badge badge-neutral">Pending</span>
+            </div>
+            <div class="field">
+              <label for="audit-income-auth">Issuing Authority</label>
+              <select id="audit-income-auth">
+                <option value="" selected disabled>Select an authority</option>
+                <option value="tehsildar">Tehsildar / Naib Tehsildar / SDM (Valid)</option>
+                <option value="talathi">Talathi / Sarpanch / Gramsevak (Invalid)</option>
+              </select>
+            </div>
+            <div class="two-col">
+              <div class="field">
+                <label for="audit-income-amount">Annual Income (₹)</label>
+                <input type="number" id="audit-income-amount" min="0" step="1" placeholder="e.g., 180000" />
+              </div>
+              <div class="field">
+                <label for="audit-income-expiry">Valid Upto Date</label>
+                <input type="date" id="audit-income-expiry" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Doc 4: Caste / NCL / CAP -->
+          <div class="audit-card">
+            <div class="audit-card-head">
+              <span class="audit-label">D. CAP Allotment &amp; Category Docs</span>
+              <div class="badge-group">
+                <span id="source-cap" class="badge badge-muted">Manual</span>
+                <span id="badge-cap" class="badge badge-neutral">Pending</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="audit-cap-name">Name on Caste / CAP Allotment Letter</label>
+              <input type="text" id="audit-cap-name" oninput="markSource('cap', 'Typed')" placeholder="e.g., Shreyas J. Thorat" />
+            </div>
+            <div class="field">
+              <label for="audit-ncl-required">Does your scheme require an NCL certificate?</label>
+              <select id="audit-ncl-required">
+                <option value="" selected disabled>Select an answer</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="audit-ncl-expiry">NCL Expiry (if required)</label>
+              <input type="date" id="audit-ncl-expiry" />
+            </div>
+          </div>
+        </div>
+
+        <button type="button" onclick="runCrossDocumentAudit()" class="btn btn-primary btn-block btn-lg">
+          Run Self-Check
+        </button>
+
+        <div id="audit-report-box" class="stack-sm hidden"></div>
+      </div>
+
+      <!-- Checklist synced from Module 1 -->
+      <div id="doccheck-checklist-container" class="card"></div>
+
+      <div class="align-end">
+        <button type="button" onclick="switchTab('errors')" class="btn btn-dark">
+          Proceed to Step 3: Error &amp; "Sent-Back" Decoder →
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 3: ERROR & "SENT-BACK" DECODER                     -->
+    <!-- ========================================================= -->
+    <section id="view-errors" class="stack-md hidden">
+      <div class="card stack-md">
+        <div class="card-header-split no-border">
+          <div>
+            <h2 class="card-title">3. MahaDBT Error &amp; "Sent-Back" Decoder</h2>
+            <p class="card-subtitle">Describe the issue, ask how to get started, or paste a portal remark for guidance.</p>
+          </div>
+          <div class="lang-toggle">
+            <button type="button" id="btn-lang-en" onclick="setDecoderLang('en')" class="lang-btn is-active">English</button>
+            <button type="button" id="btn-lang-mr" onclick="setDecoderLang('mr')" class="lang-btn">मराठी</button>
+          </div>
+        </div>
+
+        <div id="error-presets" class="presets-grid"></div>
+
+        <div class="decode-bar">
+          <input
+            id="error-remark-input"
+            type="text"
+            placeholder="Try 'website not working', 'guide me to fill the form', or paste an error remark"
+          />
+          <button type="button" onclick="decodeErrorRemark()" class="btn btn-primary">
+            Decode
+          </button>
+        </div>
+      </div>
+
+      <div id="error-decoder-result" class="hidden"></div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
