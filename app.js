@@ -50,6 +50,28 @@ const MAHADBT_SCHEMES = [
     ]
   },
   {
+    id: "obc_tuition_fees",
+    name: "Tuition Fees and Examination Fees to OBC Students",
+    department: "OBC, SEBC, VJNT & SBC Welfare Department",
+    benefit: "Tuition and examination fee assistance; coverage depends on course and current rules",
+    rules: {
+      categories: ["OBC"],
+      maxIncome: 800000,
+      admissionTypes: ["CAP"],
+      hostelRequired: false
+    },
+    documents: [
+      { id: "caste", name: "Caste Certificate", rule: "Issued by the competent Maharashtra authority." },
+      { id: "income", name: "Income Certificate", rule: "Annual family income should be within the scheme limit; verify the current limit and required certificate." },
+      { id: "ncl", name: "Non-Creamy Layer Certificate", rule: "Confirm the current scheme's NCL requirement and certificate validity." },
+      { id: "cap", name: "CAP Allotment Letter", rule: "Required for applicable professional-course admissions; verify current course rules." }
+    ],
+    commonTraps: [
+      "This is a separate tuition/examination-fee scheme from the OBC Post Matric Scholarship, whose income ceiling is ₹2.5 lakh.",
+      "Course, institution, admission, NCL, and other conditions are not fully checked by this prototype; confirm eligibility on the official portal."
+    ]
+  },
+  {
     id: "vjnt_postmatric",
     name: "Post Matric Scholarship to VJNT Students",
     department: "VJNT, OBC and SBC Welfare Department",
@@ -70,6 +92,28 @@ const MAHADBT_SCHEMES = [
     commonTraps: [
       "This VJNT post-matric scheme has a separate income limit from the EBC scheme.",
       "CAP is specified for professional courses; course, attendance, renewal and institution rules also apply."
+    ]
+  },
+  {
+    id: "vjnt_tuition_fees",
+    name: "Tuition Fees and Examination Fees to VJNT Students",
+    department: "OBC, VJNT & SBC Welfare Department",
+    benefit: "Tuition and examination fee assistance; coverage depends on course and current rules",
+    rules: {
+      categories: ["VJNT"],
+      maxIncome: 800000,
+      admissionTypes: ["CAP"],
+      hostelRequired: false
+    },
+    documents: [
+      { id: "caste", name: "Caste Certificate", rule: "Issued by the competent Maharashtra authority." },
+      { id: "income", name: "Income Certificate", rule: "Annual family income should be within the scheme limit; verify the current limit and required certificate." },
+      { id: "ncl", name: "Non-Creamy Layer Certificate", rule: "Confirm the current scheme's NCL requirement and certificate validity." },
+      { id: "cap", name: "CAP Allotment Letter", rule: "Required for applicable professional-course admissions; verify current course rules." }
+    ],
+    commonTraps: [
+      "This fee-assistance scheme is separate from the VJNT Post Matric Scholarship, whose income ceiling is ₹2.5 lakh.",
+      "Course, institution, admission, NCL, and other conditions are not fully checked by this prototype; confirm eligibility on the official portal."
     ]
   },
   {
@@ -96,6 +140,28 @@ const MAHADBT_SCHEMES = [
     ]
   },
   {
+    id: "sbc_tuition_fees",
+    name: "Tuition Fees and Examination Fees to SBC Students",
+    department: "OBC, VJNT & SBC Welfare Department",
+    benefit: "Tuition and examination fee assistance; coverage depends on course and current rules",
+    rules: {
+      categories: ["SBC"],
+      maxIncome: 800000,
+      admissionTypes: ["CAP"],
+      hostelRequired: false
+    },
+    documents: [
+      { id: "caste", name: "Caste Certificate", rule: "Issued by the competent Maharashtra authority." },
+      { id: "income", name: "Income Certificate", rule: "Annual family income should be within the scheme limit; verify the current limit and required certificate." },
+      { id: "ncl", name: "Non-Creamy Layer Certificate", rule: "Confirm the current scheme's NCL requirement and certificate validity." },
+      { id: "cap", name: "CAP Allotment Letter", rule: "Required for applicable professional-course admissions; verify current course rules." }
+    ],
+    commonTraps: [
+      "This fee-assistance scheme is separate from the SBC Post Matric Scholarship, whose income ceiling is ₹2.5 lakh.",
+      "Course, institution, admission, NCL, and other conditions are not fully checked by this prototype; confirm eligibility on the official portal."
+    ]
+  },
+  {
     id: "sc_postmatric",
     name: "Government of India Post-Matric Scholarship (SC)",
     department: "Social Justice and Special Assistance Department",
@@ -114,6 +180,29 @@ const MAHADBT_SCHEMES = [
     ],
     commonTraps: [
       "If family income is above ₹2.5 Lakh, select 'Tuition Fee & Exam Fee (Freeship)' instead of Post-Matric Scholarship."
+    ]
+  },
+  {
+    id: "sc_freeship",
+    name: "Post-Matric Tuition Fee and Examination Fee (Freeship)",
+    department: "Social Justice and Special Assistance Department",
+    benefit: "Tuition and examination fee assistance; coverage depends on course and current rules",
+    rules: {
+      categories: ["SC"],
+      minIncome: 250001,
+      maxIncome: 800000,
+      admissionTypes: ["CAP"],
+      hostelRequired: false
+    },
+    documents: [
+      { id: "caste", name: "Caste Certificate", rule: "Issued by Maharashtra Competent Authority." },
+      { id: "income", name: "Income Certificate", rule: "For this freeship path, family income is above the ₹2.5 lakh post-matric scholarship ceiling; confirm current rules." },
+      { id: "validity", name: "Caste Validity Certificate (Professional Courses)", rule: "Required for professional courses according to the official listing.", conditional: true },
+      { id: "cap", name: "CAP Allotment Letter", rule: "Proof of admission; verify current admission and course conditions." }
+    ],
+    commonTraps: [
+      "This is the separate freeship path for SC students whose income is above the Post-Matric Scholarship ceiling.",
+      "Course, institution, admission, and other requirements are not fully checked by this prototype; verify the official scheme listing."
     ]
   },
   {
@@ -136,6 +225,29 @@ const MAHADBT_SCHEMES = [
     commonTraps: [
       "The official listing limits this scholarship to ST applicants with family income up to ₹2.5 lakh.",
       "Renewal depends on the previous year's academic result; verify the current year's detailed conditions."
+    ]
+  },
+  {
+    id: "st_freeship",
+    name: "Tuition Fee & Exam Fee for Tribal Students (Freeship)",
+    department: "Tribal Development Department",
+    benefit: "Tuition and examination fee assistance; coverage depends on course and current rules",
+    rules: {
+      categories: ["ST"],
+      minIncome: 250001,
+      maxIncome: 800000,
+      admissionTypes: ["CAP"],
+      hostelRequired: false
+    },
+    documents: [
+      { id: "caste", name: "Scheduled Tribe Certificate", rule: "Issued by the competent Maharashtra authority." },
+      { id: "income", name: "Income Certificate", rule: "Confirm the current freeship income rules and required certificate." },
+      { id: "validity", name: "Caste Validity Certificate (Professional Courses)", rule: "Required for professional courses according to the official listing.", conditional: true },
+      { id: "cap", name: "CAP Allotment Letter", rule: "Proof of admission; verify current admission and course conditions." }
+    ],
+    commonTraps: [
+      "This is separate from the ST Post Matric Scholarship, which has a ₹2.5 lakh income ceiling.",
+      "Course, institution, admission, and other requirements are not fully checked by this prototype; verify the official scheme listing."
     ]
   },
   {
@@ -309,7 +421,8 @@ document.getElementById("eligibility-form").addEventListener("submit", function 
 
   const matched = MAHADBT_SCHEMES.filter(scheme => {
     const catMatch = scheme.rules.categories.includes(category);
-    const incMatch = incomeRange.min <= scheme.rules.maxIncome;
+    const minIncome = scheme.rules.minIncome || 0;
+    const incMatch = incomeRange.min <= scheme.rules.maxIncome && incomeRange.max >= minIncome;
     const hostelMatch = scheme.rules.hostelRequired ? isHosteller : true;
     return catMatch && incMatch && hostelMatch;
   });
