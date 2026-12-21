@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MahaDBT Sahayak — Complete 3-Module App</title>
+  <meta name="description" content="An independent MahaDBT application-preparation helper with a scheme finder, document checklist, image compressor, and error guidance." />
+  <title>MahaDBT Sahayak | Scholarship Application Helper</title>
   <link rel="stylesheet" href="style.css" />
   <!-- jsPDF for client-side image-to-PDF conversion -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -21,8 +22,8 @@
       </div>
       <nav class="nav-tabs" aria-label="Primary modules">
         <button type="button" onclick="switchTab('wizard')" id="tab-wizard" class="tab-btn is-active">1. Scheme Finder</button>
-        <button type="button" onclick="switchTab('doccheck')" id="tab-doccheck" class="tab-btn">2. Doc Pre-Flight</button>
-        <button type="button" onclick="switchTab('errors')" id="tab-errors" class="tab-btn">3. Error Decoder</button>
+        <button type="button" onclick="switchTab('doccheck')" id="tab-doccheck" class="tab-btn" disabled aria-disabled="true" title="Complete Scheme Finder to unlock">2. Doc Pre-Flight</button>
+        <button type="button" onclick="switchTab('errors')" id="tab-errors" class="tab-btn" disabled aria-disabled="true" title="Complete Scheme Finder to unlock">3. Error Decoder</button>
       </nav>
     </div>
   </header>
@@ -35,12 +36,17 @@
     <section id="view-wizard" class="stack-lg">
       <div class="card">
         <h2 class="card-title">Find Possible MahaDBT Schemes</h2>
-        <p class="card-subtitle">Enter your details for preliminary matches only. Verify current eligibility with the official scheme rules.</p>
+        <p class="card-subtitle">Complete all four choices to see possible matches and unlock the preparation tools. This prototype uses a limited example rule set that may be incomplete or out of date; only the official portal can confirm current eligibility.</p>
+        <div class="portal-notice" role="note">
+          The official notice says AY 2026–27 fresh and renewal applications go through MahaDBT 2.0.
+          <a href="https://mahadbt2.maharashtra.gov.in/" target="_blank" rel="noopener noreferrer">Open the current portal ↗</a>
+        </div>
 
         <form id="eligibility-form" class="form-grid">
           <div class="field">
             <label for="input-category">Caste / Social Category</label>
-            <select id="input-category">
+            <select id="input-category" required>
+              <option value="" selected disabled>Select your category</option>
               <option value="OPEN">Open / General</option>
               <option value="EWS">EWS (Economically Weaker Section)</option>
               <option value="SEBC">SEBC (Maratha Reservation)</option>
@@ -65,7 +71,8 @@
 
           <div class="field">
             <label for="input-admission">Admission Mode</label>
-            <select id="input-admission">
+            <select id="input-admission" required>
+              <option value="" selected disabled>Select admission mode</option>
               <option value="CAP">CAP Round (Centralized Allotment)</option>
               <option value="MGMT">Management / Institute Level / Spot</option>
             </select>
@@ -73,7 +80,8 @@
 
           <div class="field">
             <label for="input-hostel">Accommodation Status</label>
-            <select id="input-hostel">
+            <select id="input-hostel" required>
+              <option value="" selected disabled>Select accommodation status</option>
               <option value="no">Day Scholar (Living at Home)</option>
               <option value="yes">Hosteller / Renting PG outside hometown</option>
             </select>
@@ -85,6 +93,9 @@
             </button>
           </div>
         </form>
+        <div id="module-access-message" class="alert-warn" role="status" aria-live="polite">
+          Complete every Scheme Finder choice and submit the form to unlock the next pages.
+        </div>
       </div>
 
       <div id="wizard-results" class="stack-md hidden"></div>
@@ -95,31 +106,37 @@
     <!-- ========================================================= -->
     <section id="view-doccheck" class="stack-lg hidden">
 
-      <!-- Active Scheme Banner & Demo Trap Loader -->
+      <!-- Active Scheme Banner -->
       <div class="card banner-card">
         <div>
-          <span class="eyebrow">Pre-Flight Checklist</span>
+          <span class="eyebrow">Document Preparation</span>
           <h2 id="doccheck-scheme-title" class="card-title">Standard MahaDBT Document Verification</h2>
-          <p class="card-subtitle">Auto-compresses photos into &lt; 256 KB PDFs &amp; checks cross-document name/expiry consistency.</p>
-        </div>
-        <div class="btn-row">
-          <button type="button" onclick="loadDemoScenario('trap')" class="btn btn-amber btn-sm">
-            ⚡ Load Demo: Trap Student (Mismatch + Expired)
-          </button>
-          <button type="button" onclick="loadDemoScenario('clean')" class="btn btn-emerald-soft btn-sm">
-            ✅ Load Demo: Clean Student
-          </button>
+          <p class="card-subtitle">Prepare files and track required documents for your selected scheme. Progress is saved only in this browser.</p>
         </div>
       </div>
 
-      <!-- Tool 2A: Smart File Compressor & PDF Converter (< 256 KB) -->
+      <!-- Tool 2A: Scheme-Specific Document Readiness Tracker -->
       <div class="card stack-md">
         <div class="card-header-split">
           <div>
-            <h3 class="section-title">1. MahaDBT &lt; 256 KB Auto-Compressor &amp; PDF Builder</h3>
-            <p class="card-subtitle">Upload an image to create a PDF targeting 256 KB or less. Check the downloaded file is still readable and meets your portal's current requirements.</p>
+            <h3 class="section-title">1. Scheme-Specific Document Readiness Tracker</h3>
+            <p class="card-subtitle">Check which documents you have, then use “Prepare PDF” on an item to jump to the file builder below. Add expiry dates for income and NCL certificates to catch expired or undated documents. This is your personal checklist, not official verification.</p>
           </div>
-          <span class="pill pill-indigo">100% In-Browser (No Data Uploaded)</span>
+          <span class="pill pill-indigo">Saved in this browser only</span>
+        </div>
+      </div>
+
+      <!-- Required documents and saved readiness statuses -->
+      <div id="doccheck-checklist-container" class="card"></div>
+
+      <!-- Tool 2B: Smart File Compressor & PDF Converter (< 256 KB) -->
+      <div id="compressor-card" class="card stack-md">
+        <div class="card-header-split">
+          <div>
+            <h3 class="section-title">2. MahaDBT &lt; 256 KB Auto-Compressor &amp; PDF Builder</h3>
+            <p class="card-subtitle">Upload an image to create a PDF targeting 256 KB or less. The image is processed in your browser and is not uploaded by this app. Check the downloaded file is readable and meets the portal's current requirements.</p>
+          </div>
+          <span class="pill pill-indigo">Image stays on this device</span>
         </div>
 
         <div class="compressor-grid">
@@ -138,139 +155,19 @@
 
           <div class="field">
             <label for="compress-file-input">Select Image File (JPG / PNG / WebP)</label>
-            <input type="file" id="compress-file-input" accept="image/*" class="file-input" />
+            <input type="file" id="compress-file-input" accept="image/jpeg,image/png,image/webp" class="file-input" aria-describedby="compress-file-help" />
+            <p id="compress-file-help" class="card-subtitle">Maximum image size: 25 MB. Choose a clear, readable scan.</p>
           </div>
 
           <div class="field">
-            <button type="button" onclick="processAndCompressFile()" class="btn btn-primary btn-block">
+            <button id="compress-submit-btn" type="button" onclick="processAndCompressFile()" class="btn btn-primary btn-block">
               Compress &amp; Run OCR Scan
             </button>
           </div>
         </div>
 
-        <div id="compress-result-box" class="result-box hidden"></div>
+        <div id="compress-result-box" class="result-box hidden" aria-live="polite"></div>
       </div>
-
-      <!-- Tool 2B: Cross-Document Name, Income & Expiry Audit -->
-      <div class="card stack-md">
-        <div class="card-header-split">
-          <div>
-            <h3 class="section-title">2. Cross-Document Name, Income &amp; Expiry Audit</h3>
-            <p class="card-subtitle">Self-check across your entered/OCR document values (no govt API verification). Catches initials, order &amp; spelling mismatches.</p>
-          </div>
-          <span class="pill pill-amber">Self-Check (Not Official ID Proof)</span>
-        </div>
-
-        <div class="audit-grid">
-          <!-- Doc 1: Aadhaar -->
-          <div class="audit-card">
-            <div class="audit-card-head">
-              <span class="audit-label">A. Aadhaar Card Details</span>
-              <div class="badge-group">
-                <span id="source-aadhaar" class="badge badge-muted">Manual</span>
-                <span id="badge-aadhaar" class="badge badge-neutral">Pending</span>
-              </div>
-            </div>
-            <div class="field">
-              <label for="audit-aadhaar-name">Full Name on Aadhaar</label>
-              <input type="text" id="audit-aadhaar-name" oninput="markSource('aadhaar', 'Typed')" placeholder="e.g., Shreyas Jayant Thorat" />
-            </div>
-            <div class="field">
-              <label for="audit-npci-status">Bank NPCI Aadhaar Seeding Status</label>
-              <select id="audit-npci-status">
-                <option value="unknown" selected>Not checked yet</option>
-                <option value="active">Active / Seeded (Verified on myAadhaar)</option>
-                <option value="inactive">Inactive / Not seeded</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Doc 2: 10th Marksheet / LC -->
-          <div class="audit-card">
-            <div class="audit-card-head">
-              <span class="audit-label">B. 10th Marksheet / Leaving Cert</span>
-              <div class="badge-group">
-                <span id="source-ssc" class="badge badge-muted">Manual</span>
-                <span id="badge-ssc" class="badge badge-neutral">Pending</span>
-              </div>
-            </div>
-            <div class="field">
-              <label for="audit-ssc-name">Full Name on SSC Marksheet</label>
-              <input type="text" id="audit-ssc-name" oninput="markSource('ssc', 'Typed')" placeholder="e.g., Thorat Shreyas Jayant" />
-            </div>
-            <div class="field">
-              <label for="audit-domicile">Maharashtra Domicile Proof</label>
-              <select id="audit-domicile">
-                <option value="" selected disabled>Select an answer</option>
-                <option value="yes">Domicile Cert OR LC shows Birthplace in MH</option>
-                <option value="no">Missing / Outside Maharashtra</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Doc 3: Income Certificate -->
-          <div class="audit-card">
-            <div class="audit-card-head">
-              <span class="audit-label">C. Family Income Certificate</span>
-              <span id="badge-income" class="badge badge-neutral">Pending</span>
-            </div>
-            <div class="field">
-              <label for="audit-income-auth">Issuing Authority</label>
-              <select id="audit-income-auth">
-                <option value="" selected disabled>Select an authority</option>
-                <option value="tehsildar">Tehsildar / Naib Tehsildar / SDM (Valid)</option>
-                <option value="talathi">Talathi / Sarpanch / Gramsevak (Invalid)</option>
-              </select>
-            </div>
-            <div class="two-col">
-              <div class="field">
-                <label for="audit-income-amount">Annual Income (₹)</label>
-                <input type="number" id="audit-income-amount" min="0" step="1" placeholder="e.g., 180000" />
-              </div>
-              <div class="field">
-                <label for="audit-income-expiry">Valid Upto Date</label>
-                <input type="date" id="audit-income-expiry" />
-              </div>
-            </div>
-          </div>
-
-          <!-- Doc 4: Caste / NCL / CAP -->
-          <div class="audit-card">
-            <div class="audit-card-head">
-              <span class="audit-label">D. CAP Allotment &amp; Category Docs</span>
-              <div class="badge-group">
-                <span id="source-cap" class="badge badge-muted">Manual</span>
-                <span id="badge-cap" class="badge badge-neutral">Pending</span>
-              </div>
-            </div>
-            <div class="field">
-              <label for="audit-cap-name">Name on Caste / CAP Allotment Letter</label>
-              <input type="text" id="audit-cap-name" oninput="markSource('cap', 'Typed')" placeholder="e.g., Shreyas J. Thorat" />
-            </div>
-            <div class="field">
-              <label for="audit-ncl-required">Does your scheme require an NCL certificate?</label>
-              <select id="audit-ncl-required">
-                <option value="" selected disabled>Select an answer</option>
-                <option value="yes">Yes</option>
-                <option value="no">No</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="audit-ncl-expiry">NCL Expiry (if required)</label>
-              <input type="date" id="audit-ncl-expiry" />
-            </div>
-          </div>
-        </div>
-
-        <button type="button" onclick="runCrossDocumentAudit()" class="btn btn-primary btn-block btn-lg">
-          Run Self-Check
-        </button>
-
-        <div id="audit-report-box" class="stack-sm hidden"></div>
-      </div>
-
-      <!-- Checklist synced from Module 1 -->
-      <div id="doccheck-checklist-container" class="card"></div>
 
       <div class="align-end">
         <button type="button" onclick="switchTab('errors')" class="btn btn-dark">
@@ -298,6 +195,7 @@
         <div id="error-presets" class="presets-grid"></div>
 
         <div class="decode-bar">
+          <label for="error-remark-input" class="visually-hidden">Describe the error or paste the portal remark</label>
           <input
             id="error-remark-input"
             type="text"
@@ -307,12 +205,21 @@
             Decode
           </button>
         </div>
+        <p class="card-subtitle">Suggestions are general guidance only. This tool does not contact MahaDBT or check your live application status.</p>
+        <p id="decoder-input-message" class="inline-message hidden" role="status" aria-live="polite"></p>
       </div>
 
       <div id="error-decoder-result" class="hidden"></div>
     </section>
 
   </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p><strong>MahaDBT Sahayak is an independent prototype, not an official government service.</strong> Confirm current scheme rules on <a href="https://mahadbt2.maharashtra.gov.in/" target="_blank" rel="noopener noreferrer">MahaDBT 2.0</a> before applying.</p>
+      <p>Checklist statuses are saved in this browser. Uploaded images are processed locally and are not sent by this app.</p>
+    </div>
+  </footer>
 
   <script src="app.js"></script>
 </body>
