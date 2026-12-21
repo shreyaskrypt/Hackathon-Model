@@ -6,7 +6,8 @@ const MAHADBT_SCHEMES = [
     id: "ebc_shahu",
     name: "Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti Yojna (EBC)",
     department: "Directorate of Technical Education (DTE)",
-    benefit: "50% Tuition Fee + 50% Exam Fee reimbursement",
+    benefit: "Tuition and exam fee assistance (rates vary by eligibility and course)",
+    sourceUrl: "https://mahadbt.maharashtra.gov.in/SchemeData/SchemeData?str=E9DDFA703C38E51A7F4D327BDEB7125DE0BA4AE1C51180C272281017EBEF6F7C",
     rules: {
       categories: ["OPEN", "SEBC", "EWS"],
       maxIncome: 800000,
@@ -14,55 +15,105 @@ const MAHADBT_SCHEMES = [
       hostelRequired: false
     },
     documents: [
-      { id: "domicile", name: "Maharashtra Domicile Certificate", rule: "Must be issued by Tehsildar/SDM. Leaving Certificate (LC) mentioning birthplace in MH also works." },
-      { id: "income", name: "Annual Family Income Certificate", rule: "Must be valid for current financial year (under ₹8 Lakh) issued by Tehsildar." },
+      { id: "domicile", name: "Maharashtra Domicile Certificate", rule: "Submit a domicile certificate issued by an authorized official, as required by the current application." },
+      { id: "income", name: "Annual Family Income Certificate", rule: "The official listing asks for the previous-year family annual income certificate from an authorized official." },
       { id: "cap", name: "CAP Allotment Letter", rule: "Must show Admission through Centralized Admission Process (CAP)." },
       { id: "marksheet10", name: "10th (SSC) Marksheet", rule: "Clear scan, < 256 KB PDF." },
       { id: "marksheet12", name: "12th (HSC) / Diploma Marksheet", rule: "Clear scan, < 256 KB PDF." },
-      { id: "ration", name: "Ration Card / Undertaking (Max 2 Children)", rule: "Required if applying under EBC category to prove family beneficiary limit." }
+      { id: "ration", name: "Family Declaration (Maximum 2 Beneficiaries)", rule: "The official listing requires an undertaking about the number of family members receiving the benefit." }
     ],
     commonTraps: [
       "Management / Institute-level quota students are NOT eligible for EBC.",
-      "Income certificate from Sarpanch/Talathi is rejected—must be Tehsildar signed."
+      "Use an income certificate from the authority specified by the current official rules."
     ]
   },
   {
     id: "obc_postmatric",
-    name: "Post Matric Scholarship to OBC / VJNT / SBC Students",
+    name: "Post Matric Scholarship to OBC Students",
     department: "OBC, SEBC, VJNT & SBC Welfare Department",
-    benefit: "100% Tuition & Exam Fee (VJNT/SBC) or 50% Tuition Fee (OBC) + Maintenance Allowance",
+    benefit: "Tuition/exam fee reimbursement and maintenance allowance; amounts vary by course and institution",
+    sourceUrl: "https://mahadbt.maharashtra.gov.in/SchemeData/SchemeData?str=E9DDFA703C38E51AB02E984835E89FEFDB316E301CE6A991F41C5D42B01A7D7E",
     rules: {
-      categories: ["OBC", "VJNT", "SBC"],
-      maxIncome: 800000,
+      categories: ["OBC"],
+      maxIncome: 250000,
       admissionTypes: ["CAP"],
       hostelRequired: false
     },
     documents: [
       { id: "caste", name: "Caste Certificate", rule: "Issued by Competent Authority in Maharashtra." },
-      { id: "validity", name: "Caste Validity Certificate", rule: "Mandatory for professional courses (Engineering/Pharmacy/Medical). Receipt allowed only in 1st year." },
-      { id: "ncl", name: "Non-Creamy Layer (NCL) Certificate", rule: "Must be valid up to 31st March of current academic year." },
-      { id: "income", name: "Income Certificate (Tehsildar)", rule: "Under ₹8 Lakh per annum." },
-      { id: "cap", name: "CAP Allotment Letter", rule: "Mandatory proof of CAP round admission." }
+      { id: "income", name: "Income Certificate / Income Declaration", rule: "Annual family income should be at or below ₹2.5 lakh for this scheme." },
+      { id: "validity", name: "Caste Validity Certificate (Professional Courses)", rule: "Required for professional degree and professional postgraduate courses.", conditional: true },
+      { id: "marksheet12", name: "SSC / HSC / Previous Exam Marksheet", rule: "Submit the marksheet required for your current level of study." },
+      { id: "ration", name: "Ration Card / Beneficiary Declaration", rule: "Used to identify the number of children benefiting from scholarships." }
     ],
     commonTraps: [
-      "Expired Non-Creamy Layer certificate is the #1 reason for 'Sent Back by Institute'.",
-      "Name on Caste Certificate must match Aadhaar & 10th Marksheet."
+      "The official listing sets this scheme's income ceiling at ₹2.5 lakh, not ₹8 lakh.",
+      "CAP is specified for professional courses; course, attendance, renewal and institution rules also apply."
+    ]
+  },
+  {
+    id: "vjnt_postmatric",
+    name: "Post Matric Scholarship to VJNT Students",
+    department: "VJNT, OBC and SBC Welfare Department",
+    benefit: "Tuition/exam fee reimbursement and maintenance allowance; amounts vary by course and institution",
+    sourceUrl: "https://mahadbt.maharashtra.gov.in/SchemeData/SchemeData?str=E9DDFA703C38E51AFD83FFC8C5199983E26D3BE9645241F26E1947ED73B2823D",
+    rules: {
+      categories: ["VJNT"],
+      maxIncome: 250000,
+      admissionTypes: ["CAP"],
+      hostelRequired: false
+    },
+    documents: [
+      { id: "caste", name: "Caste Certificate", rule: "Issued by the competent Maharashtra authority." },
+      { id: "income", name: "Income Certificate / Income Declaration", rule: "Annual family income should be at or below ₹2.5 lakh for this scheme." },
+      { id: "validity", name: "Caste Validity Certificate (Professional Courses)", rule: "Required for professional degree and professional postgraduate courses.", conditional: true },
+      { id: "marksheet12", name: "SSC / HSC / Previous Exam Marksheet", rule: "Submit the marksheet required for your current level of study." },
+      { id: "ration", name: "Ration Card / Beneficiary Declaration", rule: "Used to identify the number of children benefiting from scholarships." }
+    ],
+    commonTraps: [
+      "This VJNT post-matric scheme has a separate income limit from the EBC scheme.",
+      "CAP is specified for professional courses; course, attendance, renewal and institution rules also apply."
+    ]
+  },
+  {
+    id: "sbc_postmatric",
+    name: "Post Matric Scholarship to SBC Students",
+    department: "VJNT, OBC and SBC Welfare Department",
+    benefit: "Tuition/exam fee reimbursement and maintenance allowance; amounts vary by course and institution",
+    sourceUrl: "https://mahadbt.maharashtra.gov.in/SchemeData/SchemeData?str=E9DDFA703C38E51ABD801C85A5E1070827B2230746448BA9CCB9B577565F338F",
+    rules: {
+      categories: ["SBC"],
+      maxIncome: 250000,
+      admissionTypes: ["CAP"],
+      hostelRequired: false
+    },
+    documents: [
+      { id: "caste", name: "Caste Certificate", rule: "Issued by the competent Maharashtra authority." },
+      { id: "income", name: "Income Certificate / Income Declaration", rule: "Annual family income should be at or below ₹2.5 lakh for this scheme." },
+      { id: "validity", name: "Caste Validity Certificate (Professional Courses)", rule: "Required for professional degree and professional postgraduate courses.", conditional: true },
+      { id: "marksheet12", name: "SSC / HSC / Previous Exam Marksheet", rule: "Submit the marksheet required for your current level of study." },
+      { id: "ration", name: "Ration Card / Beneficiary Declaration", rule: "Used to identify the number of children benefiting from scholarships." }
+    ],
+    commonTraps: [
+      "This SBC post-matric scheme has a separate income limit from the EBC scheme.",
+      "CAP is specified for professional courses; course, attendance, renewal and institution rules also apply."
     ]
   },
   {
     id: "sc_postmatric",
-    name: "Government of India Post-Matric Scholarship (SC / ST)",
+    name: "Government of India Post-Matric Scholarship (SC)",
     department: "Social Justice and Special Assistance Department",
-    benefit: "100% Tuition Fee, Exam Fee + Monthly Maintenance Allowance",
+    benefit: "Post-matric scholarship support; coverage and amount depend on current rules",
+    sourceUrl: "https://mahadbt.maharashtra.gov.in/SchemeData/SchemeData?str=E9DDFA703C38E51ACE99921E698B1EE85995B38445F14746E1B0DD7E66FFF88B",
     rules: {
-      categories: ["SC", "ST"],
+      categories: ["SC"],
       maxIncome: 250000,
       admissionTypes: ["CAP"],
       hostelRequired: false
     },
     documents: [
       { id: "caste", name: "Caste Certificate", rule: "Issued by Maharashtra Competent Authority." },
-      { id: "validity", name: "Caste Validity Certificate", rule: "Mandatory for professional degree courses." },
+      { id: "validity", name: "Caste Validity Certificate (Professional Courses)", rule: "Required for professional courses according to the official listing.", conditional: true },
       { id: "income", name: "Income Certificate (Tehsildar)", rule: "Under ₹2.5 Lakh for Post-Matric Scholarship (above ₹2.5L shifts to Freeship scheme)." },
       { id: "cap", name: "CAP Allotment Letter", rule: "Proof of CAP admission." }
     ],
@@ -71,52 +122,98 @@ const MAHADBT_SCHEMES = [
     ]
   },
   {
+    id: "st_postmatric",
+    name: "Post Matric Scholarship Scheme (Government of India) (ST)",
+    department: "Tribal Development Department",
+    benefit: "Post-matric scholarship and maintenance support; amounts depend on course and student status",
+    sourceUrl: "https://mahadbt.maharashtra.gov.in/SchemeData/SchemeData?str=E9DDFA703C38E51A668ED132B54E2162E54C475F826D85C79DA948301E5F7772",
+    rules: {
+      categories: ["ST"],
+      maxIncome: 250000,
+      admissionTypes: ["CAP"],
+      hostelRequired: false
+    },
+    documents: [
+      { id: "caste", name: "Caste Certificate", rule: "The official listing requires a Scheduled Tribe certificate." },
+      { id: "income", name: "Income Certificate", rule: "Annual family income should be at or below ₹2.5 lakh for this scheme." },
+      { id: "marksheet12", name: "Previous Examination Marksheet", rule: "The official listing requires the previous year's marksheet." },
+      { id: "validity", name: "Caste Validity Certificate (Professional Courses)", rule: "Required for professional courses according to the official listing.", conditional: true }
+    ],
+    commonTraps: [
+      "The official listing limits this scholarship to ST applicants with family income up to ₹2.5 lakh.",
+      "Renewal depends on the previous year's academic result; verify the current year's detailed conditions."
+    ]
+  },
+  {
     id: "panjabrao_hostel",
     name: "Dr. Panjabrao Deshmukh Vastigruh Nirvah Bhatta Yojna",
     department: "Directorate of Technical Education (DTE)",
-    benefit: "Up to ₹30,000/year (Metro cities) or ₹20,000/year (Other cities) Hostel Allowance",
+    benefit: "Hostel allowance up to ₹60,000/year, with rates varying by location",
+    sourceUrl: "https://mahadbt.maharashtra.gov.in/SchemeData/SchemeData?str=E9DDFA703C38E51A3D30C2CB15631E4E31F4E2AFF5E4258B33E89887D583052E",
     rules: {
-      categories: ["OPEN", "SEBC", "EWS", "OBC"],
+      categories: ["OPEN", "SEBC"],
       maxIncome: 800000,
       admissionTypes: ["CAP"],
       hostelRequired: true
     },
     documents: [
-      { id: "hostel", name: "Hostel / PG Rent Agreement or Mess Receipt", rule: "Rector certificate (for college hostel) or Registered Rent Agreement (for private PG/room)." },
-      { id: "alpabhudharak", name: "Alpa-Bhudharak (Marginal Farmer) / Registered Labour Cert", rule: "Gives higher priority/allowance if parents are marginal farmers or registered laborers." },
-      { id: "income", name: "Income Certificate (Under ₹8 Lakh)", rule: "Must be valid for current financial year." }
+      { id: "domicile", name: "Maharashtra Domicile Certificate", rule: "Submit a domicile certificate as required by the current application." },
+      { id: "marksheet10", name: "SSC Marksheet and Later Marksheets", rule: "The official listing asks for the SSC marksheet and onwards." },
+      { id: "parentproof", name: "Parent Eligibility Evidence", rule: "Provide a registered labour or marginal farmer certificate; if neither applies, provide the family income certificate instead." },
+      { id: "ration", name: "Family Beneficiary Declaration", rule: "The official listing asks for an undertaking that no more than two family members receive the benefit in the current year." },
+      { id: "cap", name: "CAP Admission Document", rule: "The official listing requires a CAP-related document." },
+      { id: "hostel", name: "Hostel / PG Proof", rule: "For private hostels or PG accommodation, the official listing asks for an agreement with the owner." }
     ],
     commonTraps: [
-      "You MUST apply for EBC/Main Scholarship FIRST before applying for Panjabrao Hostel Allowance.",
-      "Students living in their own hometown municipal limits cannot claim this."
+      "The listed DTE version specifies General or SEBC category, CAP admission, and income up to ₹8 lakh.",
+      "Allowance amount depends on location; confirm the current year's rules and required accommodation proof."
     ]
   }
 ];
 
-const SEBC_NCL_DOCUMENT = {
-  id: "ncl",
-  name: "Non-Creamy Layer (NCL) Certificate",
-  rule: "Must be valid up to 31st March of current academic year."
-};
-
-function getRequiredDocuments(scheme, category) {
-  if (category !== "SEBC" || scheme.documents.some(document => document.id === "ncl")) {
-    return scheme.documents;
-  }
-
-  const incomeIndex = scheme.documents.findIndex(document => document.id === "income");
-  const insertAt = incomeIndex === -1 ? scheme.documents.length : incomeIndex;
-  return [
-    ...scheme.documents.slice(0, insertAt),
-    SEBC_NCL_DOCUMENT,
-    ...scheme.documents.slice(insertAt)
-  ];
-}
-
 // =========================================================
 // 2. TAB SWITCHER & MODULE 1 LOGIC
 // =========================================================
+let schemeFinderCompleted = false;
+
+function setDependentModulesEnabled(enabled) {
+  schemeFinderCompleted = enabled;
+  ["doccheck", "errors"].forEach(id => {
+    const tab = document.getElementById(`tab-${id}`);
+    tab.disabled = !enabled;
+    tab.setAttribute("aria-disabled", String(!enabled));
+    tab.title = enabled ? "" : "Complete Scheme Finder to unlock";
+  });
+}
+
+function invalidateSchemeFinder() {
+  if (!schemeFinderCompleted) return;
+
+  setDependentModulesEnabled(false);
+  localStorage.removeItem("matchedSchemes");
+  localStorage.removeItem("schemeFinderAnswers");
+
+  const resultsBox = document.getElementById("wizard-results");
+  resultsBox.classList.remove("hidden");
+  resultsBox.innerHTML = `
+    <div class="alert-warn">
+      <p>Your answers changed. Submit Scheme Finder again to refresh your matches and unlock the next pages.</p>
+    </div>
+  `;
+  const accessMessage = document.getElementById("module-access-message");
+  accessMessage.className = "alert-warn";
+  accessMessage.textContent = "Your answers changed. Submit Scheme Finder again to unlock the next pages.";
+}
+
 function switchTab(tabName) {
+  if (tabName !== "wizard" && !schemeFinderCompleted) {
+    const accessMessage = document.getElementById("module-access-message");
+    accessMessage.className = "alert-warn";
+    accessMessage.textContent = "Complete every Scheme Finder choice and submit the form before opening the next pages.";
+    document.getElementById("eligibility-form").scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+
   closeDecoderResult();
   ["wizard", "doccheck", "errors"].forEach(id => {
     document.getElementById(`view-${id}`).classList.add("hidden");
@@ -127,7 +224,7 @@ function switchTab(tabName) {
   document.getElementById(`tab-${tabName}`).classList.add("is-active");
 
   if (tabName === "doccheck") {
-    renderSyncedChecklist();
+    renderDocumentReadinessTracker();
   } else if (tabName === "errors") {
     renderErrorPresets();
   }
@@ -147,10 +244,20 @@ document.getElementById("eligibility-form").addEventListener("submit", function 
   const admission = document.getElementById("input-admission").value;
   const isHosteller = document.getElementById("input-hostel").value === "yes";
 
+  localStorage.setItem("schemeFinderAnswers", JSON.stringify({
+    category,
+    income: document.getElementById("input-income").value,
+    admission,
+    hostel: document.getElementById("input-hostel").value
+  }));
+
   const resultsBox = document.getElementById("wizard-results");
   resultsBox.classList.remove("hidden");
   localStorage.removeItem("matchedSchemes");
-  localStorage.removeItem("matchedCategory");
+  setDependentModulesEnabled(true);
+  const accessMessage = document.getElementById("module-access-message");
+  accessMessage.className = "alert-ok";
+  accessMessage.textContent = "Scheme Finder is complete. Document Pre-Flight and Error Decoder are now unlocked.";
 
   if (admission === "MGMT") {
     resultsBox.innerHTML = `
@@ -181,7 +288,6 @@ document.getElementById("eligibility-form").addEventListener("submit", function 
 
   const incomeCapAmbiguous = matched.some(scheme => incomeRange.max > scheme.rules.maxIncome);
   localStorage.setItem("matchedSchemes", JSON.stringify(matched));
-  localStorage.setItem("matchedCategory", category);
 
   resultsBox.innerHTML = (incomeCapAmbiguous ? `
     <div class="alert-warn">
@@ -191,9 +297,10 @@ document.getElementById("eligibility-form").addEventListener("submit", function 
     <div class="card">
       <div class="scheme-head">
         <div>
-          <span class="badge badge-warn">Possible Match — Verify Official Rules</span>
+          <span class="badge badge-warn">Possible match from prototype rules</span>
           <h3 class="card-title" style="margin-top:8px;">${scheme.name}</h3>
           <p class="card-subtitle">Department: <strong>${scheme.department}</strong></p>
+          ${scheme.sourceUrl ? `<a class="official-scheme-link" href="${scheme.sourceUrl}" target="_blank" rel="noopener noreferrer">Official scheme reference (MahaDBT 1.0 catalogue) ↗</a>` : ""}
         </div>
         <div class="scheme-benefit">Benefit: ${scheme.benefit}</div>
       </div>
@@ -201,7 +308,7 @@ document.getElementById("eligibility-form").addEventListener("submit", function 
       <div style="margin-top:14px;">
         <h4 class="audit-label">Required Documents &amp; MahaDBT Rules</h4>
         <ul class="checklist">
-          ${getRequiredDocuments(scheme, category).map(doc => `
+          ${scheme.documents.map(doc => `
             <li class="checklist-item">
               <input type="checkbox" />
               <div>
@@ -214,7 +321,7 @@ document.getElementById("eligibility-form").addEventListener("submit", function 
       </div>
 
       <div class="trap-box">
-        <h4>Common Rejection Traps to Avoid</h4>
+        <h4>Official Conditions to Verify</h4>
         <ul>
           ${scheme.commonTraps.map(trap => `<li>${trap}</li>`).join("")}
         </ul>
@@ -228,6 +335,50 @@ document.getElementById("eligibility-form").addEventListener("submit", function 
     </div>
   `;
 });
+
+document.getElementById("eligibility-form").addEventListener("change", invalidateSchemeFinder);
+
+function restoreSchemeFinderAnswers() {
+  const savedAnswers = localStorage.getItem("schemeFinderAnswers");
+  if (!savedAnswers) return;
+
+  let answers;
+  try {
+    answers = JSON.parse(savedAnswers);
+  } catch (error) {
+    console.error("Could not restore saved Scheme Finder answers.", error);
+    const message = document.getElementById("module-access-message");
+    message.className = "alert-error";
+    message.textContent = "Saved Scheme Finder answers could not be restored. Please fill in the choices again.";
+    return;
+  }
+
+  const fields = {
+    category: document.getElementById("input-category"),
+    income: document.getElementById("input-income"),
+    admission: document.getElementById("input-admission"),
+    hostel: document.getElementById("input-hostel")
+  };
+  const validAnswers = Boolean(answers && typeof answers === "object") &&
+    Object.entries(fields).every(([key, field]) =>
+      typeof answers[key] === "string" &&
+      [...field.options].some(option => option.value === answers[key])
+    );
+
+  if (!validAnswers) {
+    const message = document.getElementById("module-access-message");
+    message.className = "alert-error";
+    message.textContent = "Saved Scheme Finder answers are invalid. Please fill in the choices again.";
+    return;
+  }
+
+  Object.entries(fields).forEach(([key, field]) => {
+    field.value = answers[key];
+  });
+  document.getElementById("eligibility-form").requestSubmit();
+}
+
+restoreSchemeFinderAnswers();
 
 // =========================================================
 // 3. MODULE 2: CLIENT-SIDE COMPRESSOR (< 256 KB) & OCR
@@ -248,32 +399,60 @@ function escapeHtml(value) {
   })[char]);
 }
 
+function getDataUrlByteLength(dataUrl) {
+  const base64 = dataUrl.split(",")[1] || "";
+  const padding = base64.endsWith("==") ? 2 : base64.endsWith("=") ? 1 : 0;
+  return Math.floor(base64.length * 3 / 4) - padding;
+}
+
+let activeCompressedFileUrl = null;
+
+function showCompressorError(resultBox, message) {
+  resultBox.classList.remove("hidden");
+  resultBox.innerHTML = `<div class="alert-error" role="alert">${escapeHtml(message)}</div>`;
+}
+
 async function compressImageToCanvas(file, maxWidth, quality) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = event => {
       const img = new Image();
       img.onload = () => {
-        let width = img.width;
-        let height = img.height;
-        if (width > maxWidth) {
-          height = Math.round((height * maxWidth) / width);
-          width = maxWidth;
+        if (!img.naturalWidth || !img.naturalHeight) {
+          reject(new Error("The selected file is not a readable image."));
+          return;
         }
+
+        const scale = Math.min(1, maxWidth / img.width, 1800 / img.height);
+        const width = Math.max(1, Math.round(img.width * scale));
+        const height = Math.max(1, Math.round(img.height * scale));
         const canvas = document.createElement("canvas");
         canvas.width = width;
         canvas.height = height;
         const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          reject(new Error("Your browser could not prepare the image for compression."));
+          return;
+        }
+
         ctx.fillStyle = "#FFFFFF";
         ctx.fillRect(0, 0, width, height);
         ctx.drawImage(img, 0, 0, width, height);
-        const dataUrl = canvas.toDataURL("image/jpeg", quality);
-        resolve({ dataUrl, width, height });
+        try {
+          const dataUrl = canvas.toDataURL("image/jpeg", quality);
+          resolve({ dataUrl, width, height });
+        } catch (error) {
+          reject(error);
+        }
       };
-      img.onerror = reject;
+      img.onerror = () => reject(new Error("The selected file is not a supported image."));
+      if (typeof event.target.result !== "string") {
+        reject(new Error("The selected image could not be read."));
+        return;
+      }
       img.src = event.target.result;
     };
-    reader.onerror = reject;
+    reader.onerror = () => reject(new Error("The selected image could not be read."));
     reader.readAsDataURL(file);
   });
 }
@@ -282,20 +461,40 @@ async function processAndCompressFile() {
   const fileInput = document.getElementById("compress-file-input");
   const docType = document.getElementById("compress-doc-type").value;
   const resultBox = document.getElementById("compress-result-box");
+  const processButton = document.getElementById("compress-submit-btn");
+
+  if (activeCompressedFileUrl) {
+    URL.revokeObjectURL(activeCompressedFileUrl);
+    activeCompressedFileUrl = null;
+  }
 
   if (!fileInput.files || !fileInput.files[0]) {
-    alert("Please select an image file (JPG or PNG) first.");
+    showCompressorError(resultBox, "Select an image file before starting.");
     return;
   }
 
   const file = fileInput.files[0];
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    showCompressorError(resultBox, "This tool accepts image files only. Select a JPG, PNG, or WebP image.");
+    return;
+  }
+  if (file.size === 0) {
+    showCompressorError(resultBox, "The selected file is empty. Choose another image.");
+    return;
+  }
+  if (file.size > 25 * 1024 * 1024) {
+    showCompressorError(resultBox, "This image is over 25 MB. Choose a smaller image to avoid using too much device memory.");
+    return;
+  }
+
   const originalSize = file.size;
 
+  processButton.disabled = true;
   resultBox.classList.remove("hidden");
   resultBox.innerHTML = `
-    <div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:#3730a3;">
+    <div class="processing-message" role="status" aria-live="polite">
       <span class="spinner"></span>
-      Compressing ${escapeHtml(file.name)} (${formatBytes(originalSize)}) &amp; running OCR text scan...
+      Preparing ${escapeHtml(file.name)} (${formatBytes(originalSize)})...
     </div>
   `;
 
@@ -310,18 +509,22 @@ async function processAndCompressFile() {
       let quality = 0.6;
       let maxW = 240;
       let res = await compressImageToCanvas(file, maxW, quality);
-      finalBytes = Math.round((res.dataUrl.length * 3) / 4);
+      finalBytes = getDataUrlByteLength(res.dataUrl);
 
       while (finalBytes > 19500 && quality > 0.15) {
-        quality -= 0.1;
+        quality = Math.max(0.15, quality - 0.1);
         maxW = Math.max(140, maxW - 30);
         res = await compressImageToCanvas(file, maxW, quality);
-        finalBytes = Math.round((res.dataUrl.length * 3) / 4);
+        finalBytes = getDataUrlByteLength(res.dataUrl);
       }
       downloadUrl = res.dataUrl;
       downloadName = `${docType}_MahaDBT.jpg`;
     } else {
-      const { jsPDF } = window.jspdf;
+      const jsPDF = window.jspdf && window.jspdf.jsPDF;
+      if (typeof jsPDF !== "function") {
+        throw new Error("The PDF tool did not load. Check your internet connection and reload the page.");
+      }
+
       let quality = 0.72;
       let maxW = 1240;
       let pdfBlob = null;
@@ -339,7 +542,11 @@ async function processAndCompressFile() {
         maxW = Math.round(maxW * 0.8);
       }
 
+      if (!pdfBlob) {
+        throw new Error("The PDF could not be created from this image.");
+      }
       downloadUrl = URL.createObjectURL(pdfBlob);
+      activeCompressedFileUrl = downloadUrl;
       downloadName = `${docType}_MahaDBT.pdf`;
     }
 
@@ -349,14 +556,20 @@ async function processAndCompressFile() {
       if (typeof Tesseract === "undefined") {
         ocrNotice = "OCR is unavailable; the file was compressed, but text was not checked.";
       } else {
+        resultBox.innerHTML = `
+          <div class="processing-message" role="status" aria-live="polite">
+            <span class="spinner"></span>
+            Running an OCR preview. Always check the downloaded file against your original.
+          </div>
+        `;
         try {
-        const ocrRes = await Tesseract.recognize(file, "eng");
-        extractedText = (ocrRes.data.text || "").trim();
+          const ocrRes = await Tesseract.recognize(file, "eng");
+          extractedText = (ocrRes.data.text || "").trim();
           if (!extractedText) {
             ocrNotice = "OCR did not detect readable text. Verify the document manually.";
           }
         } catch (err) {
-          ocrNotice = `OCR could not run: ${err.message}`;
+          ocrNotice = `OCR could not run: ${err instanceof Error ? err.message : String(err)}`;
         }
       }
     }
@@ -365,16 +578,6 @@ async function processAndCompressFile() {
     const withinTargetSize = docType === "Applicant_Photo"
       ? (finalBytes >= 5 * 1024 && finalBytes <= 20 * 1024)
       : (finalBytes <= 256 * 1024);
-
-    if (docType === "Income_Certificate" && extractedText) {
-      const incomeMatch = extractedText.match(/(?:Rs\.?|INR|₹)\s*([0-9,]{5,8})/i);
-      if (incomeMatch) {
-        const cleanNum = parseInt(incomeMatch[1].replace(/,/g, ""), 10);
-        if (!isNaN(cleanNum)) {
-          document.getElementById("audit-income-amount").value = cleanNum;
-        }
-      }
-    }
 
     resultBox.innerHTML = `
       <div class="compress-summary">
@@ -398,290 +601,57 @@ async function processAndCompressFile() {
       ${ocrNotice ? `<p class="card-subtitle">${escapeHtml(ocrNotice)}</p>` : ""}
       ${extractedText ? `
         <div class="ocr-preview">
-          <span class="audit-label">OCR Extracted Text Preview (Verify against fields below)</span>
+          <span class="audit-label">OCR Extracted Text Preview (Check against the original document)</span>
           <pre>${escapeHtml(extractedText.slice(0, 500))}</pre>
         </div>
       ` : ""}
     `;
   } catch (err) {
-    resultBox.innerHTML = `<p class="badge-error" style="padding:10px;border-radius:8px;">Error processing file: ${escapeHtml(err.message)}</p>`;
+    if (activeCompressedFileUrl) {
+      URL.revokeObjectURL(activeCompressedFileUrl);
+      activeCompressedFileUrl = null;
+    }
+    showCompressorError(resultBox, `Could not prepare this file: ${err instanceof Error ? err.message : String(err)}`);
+  } finally {
+    processButton.disabled = false;
   }
 }
 
-// =========================================================
-// 4. MODULE 2: CROSS-DOCUMENT AUDIT & DEMO PRESETS
-// =========================================================
-function markSource(slot, label) {
-  const el = document.getElementById(`source-${slot}`);
-  if (!el) return;
-  el.textContent = label;
-  el.className = label === "Demo Preset" ? "badge badge-info" : "badge badge-muted";
-}
-
-function loadDemoScenario(type) {
-  const srcLabel = "Demo Preset";
-  if (type === "trap") {
-    document.getElementById("audit-aadhaar-name").value = "Shreyas J. Thorat";
-    document.getElementById("audit-npci-status").value = "inactive";
-    document.getElementById("audit-ssc-name").value = "Thorat Shreyas Jayant";
-    document.getElementById("audit-domicile").value = "yes";
-    document.getElementById("audit-income-auth").value = "talathi";
-    document.getElementById("audit-income-amount").value = "185000";
-    document.getElementById("audit-income-expiry").value = "2026-03-31";
-    document.getElementById("audit-cap-name").value = "Shreyas Jayant Thorat";
-    document.getElementById("audit-ncl-required").value = "yes";
-    document.getElementById("audit-ncl-expiry").value = "2026-03-31";
-  } else {
-    document.getElementById("audit-aadhaar-name").value = "Shreyas Jayant Thorat";
-    document.getElementById("audit-npci-status").value = "active";
-    document.getElementById("audit-ssc-name").value = "Shreyas Jayant Thorat";
-    document.getElementById("audit-domicile").value = "yes";
-    document.getElementById("audit-income-auth").value = "tehsildar";
-    document.getElementById("audit-income-amount").value = "185000";
-    document.getElementById("audit-income-expiry").value = "2027-03-31";
-    document.getElementById("audit-cap-name").value = "Shreyas Jayant Thorat";
-    document.getElementById("audit-ncl-required").value = "yes";
-    document.getElementById("audit-ncl-expiry").value = "2027-03-31";
-  }
-  markSource("aadhaar", srcLabel);
-  markSource("ssc", srcLabel);
-  markSource("cap", srcLabel);
-  runCrossDocumentAudit();
-}
-
-function tokenizeName(name) {
-  return name
-    .toLowerCase()
-    .replace(/\./g, " ")
-    .replace(/[^a-z\s]/g, "")
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean);
-}
-
-function hasInitialToken(name) {
-  return tokenizeName(name).some(part => part.length === 1);
-}
-
-function compareNamePair(labelA, nameA, labelB, nameB) {
-  if (!nameA || !nameB) return null;
-  if (nameA.trim().toLowerCase() === nameB.trim().toLowerCase()) return { status: "match" };
-
-  const tokensA = tokenizeName(nameA);
-  const tokensB = tokenizeName(nameB);
-  const sortedA = [...tokensA].sort().join(" ");
-  const sortedB = [...tokensB].sort().join(" ");
-
-  if (hasInitialToken(nameA) || hasInitialToken(nameB)) {
-    return {
-      status: "error",
-      title: `Initial vs. Full Name Conflict (${labelA} vs. ${labelB})`,
-      detail: `"${escapeHtml(nameA)}" vs. "${escapeHtml(nameB)}" uses a single-letter initial. Expanded full names across your records reduce institute send-backs.`
-    };
-  }
-
-  if (sortedA === sortedB) {
-    return {
-      status: "warning",
-      title: `Name Order Differs (${labelA} vs. ${labelB})`,
-      detail: `"${escapeHtml(nameA)}" and "${escapeHtml(nameB)}" use the same words in a different order (e.g., surname first). Enter each field in the order requested on that form step.`
-    };
-  }
-
-  return {
-    status: "error",
-    title: `Name / Spelling Mismatch (${labelA} vs. ${labelB})`,
-    detail: `"${escapeHtml(nameA)}" does not match "${escapeHtml(nameB)}". Double-check spelling, middle names, and any typos against your physical documents.`
-  };
-}
-
-function setStatusBadge(id, ok, label) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.textContent = label;
-  el.className = ok ? "badge badge-ok" : "badge badge-error";
-}
-
-function setPendingBadge(id) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.textContent = "Needs Info";
-  el.className = "badge badge-neutral";
-}
-
-function runCrossDocumentAudit() {
-  const aadhaarName = document.getElementById("audit-aadhaar-name").value.trim();
-  const npciStatus = document.getElementById("audit-npci-status").value;
-  const sscName = document.getElementById("audit-ssc-name").value.trim();
-  const domicile = document.getElementById("audit-domicile").value;
-  const incomeAuth = document.getElementById("audit-income-auth").value;
-  const incomeAmountRaw = document.getElementById("audit-income-amount").value.trim();
-  const incomeAmount = incomeAmountRaw === "" ? NaN : Number(incomeAmountRaw);
-  const incomeExpiry = document.getElementById("audit-income-expiry").value;
-  const capName = document.getElementById("audit-cap-name").value.trim();
-  const nclRequired = document.getElementById("audit-ncl-required").value;
-  const nclExpiry = document.getElementById("audit-ncl-expiry").value;
-
-  const missing = [];
-  if (!aadhaarName) missing.push("Full name on Aadhaar");
-  if (!sscName) missing.push("Full name on SSC marksheet");
-  if (!capName) missing.push("Full name on CAP / caste certificate");
-  if (npciStatus === "unknown") missing.push("NPCI seeding status checked on myAadhaar");
-  if (!domicile) missing.push("Maharashtra domicile proof status");
-  if (!incomeAuth) missing.push("Income certificate issuing authority");
-  if (!incomeAmountRaw || !Number.isFinite(incomeAmount) || incomeAmount < 0) {
-    missing.push("A valid annual family income");
-  }
-  if (!incomeExpiry) missing.push("Income certificate valid-until date");
-  if (!nclRequired) missing.push("Whether your scheme requires an NCL certificate");
-  if (nclRequired === "yes" && !nclExpiry) missing.push("NCL expiry date");
-
-  const savedSchemes = JSON.parse(localStorage.getItem("matchedSchemes") || "[]");
-  const selectedCategory = localStorage.getItem("matchedCategory");
-  const nclRequiredByScheme = selectedCategory === "SEBC" ||
-    savedSchemes.some(scheme => scheme.documents.some(document => document.id === "ncl"));
-
-  const reportBox = document.getElementById("audit-report-box");
-  reportBox.classList.remove("hidden");
-  if (missing.length > 0) {
-    setPendingBadge("badge-aadhaar");
-    setPendingBadge("badge-ssc");
-    setPendingBadge("badge-income");
-    setPendingBadge("badge-cap");
-    reportBox.innerHTML = `
-      <div class="alert-warn">
-        <h4 class="card-title">Complete the audit information first</h4>
-        <p class="card-subtitle">These fields are needed before this self-check can assess the information:</p>
-        <ul>${missing.map(field => `<li>${escapeHtml(field)}</li>`).join("")}</ul>
+function renderDocumentReadinessTracker() {
+  const container = document.getElementById("doccheck-checklist-container");
+  const titleEl = document.getElementById("doccheck-scheme-title");
+  let schemes;
+  let progress;
+  try {
+    schemes = JSON.parse(localStorage.getItem("matchedSchemes") || "[]");
+    progress = JSON.parse(localStorage.getItem("documentReadiness") || "{}");
+    if (
+      !Array.isArray(schemes) ||
+      !schemes.every(scheme => scheme && typeof scheme.id === "string" && Array.isArray(scheme.documents)) ||
+      !progress ||
+      typeof progress !== "object" ||
+      Array.isArray(progress)
+    ) {
+      throw new Error("Saved checklist data has an unexpected format.");
+    }
+  } catch (error) {
+    console.error("Could not load saved document readiness data.", error);
+    titleEl.textContent = "Document Readiness Tracker";
+    container.innerHTML = `
+      <div class="alert-error" role="alert">
+        Saved checklist data could not be read. Your notes were not changed; check this browser's saved site data and try again.
       </div>
     `;
     return;
   }
 
-  const issues = [];
-  const warnings = [];
-  const now = new Date();
-  const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().split("T")[0];
-
-  const pairs = [
-    compareNamePair("Aadhaar", aadhaarName, "10th Marksheet", sscName),
-    compareNamePair("Aadhaar", aadhaarName, "CAP / Caste Cert", capName),
-    compareNamePair("10th Marksheet", sscName, "CAP / Caste Cert", capName)
-  ].filter(Boolean);
-
-  let nameOk = true;
-  pairs.forEach(res => {
-    if (res.status === "error") {
-      nameOk = false;
-      issues.push({ title: res.title, detail: res.detail });
-    } else if (res.status === "warning") {
-      warnings.push({ title: res.title, detail: res.detail });
-    }
-  });
-
-  const npciOk = npciStatus === "active";
-  if (!npciOk) {
-    issues.push({
-      title: "Bank Account NPCI Aadhaar Seeding Not Verified",
-      detail: "Linking Aadhaar to your bank passbook is NOT enough. Direct Benefit Transfer (DBT) fails unless NPCI Mapper status is ACTIVE on myAadhaar."
-    });
-  }
-  setStatusBadge("badge-aadhaar", nameOk && npciOk, nameOk && npciOk ? "Ready" : "Action Needed");
-
-  const domOk = domicile === "yes";
-  if (!domOk) {
-    issues.push({
-      title: "Missing Maharashtra Domicile Proof",
-      detail: "Upload either a Tehsildar Domicile Certificate OR your School Leaving Certificate (LC) clearly showing Place of Birth in Maharashtra."
-    });
-  }
-  setStatusBadge("badge-ssc", domOk, domOk ? "Ready" : "Missing Domicile");
-
-  let incomeOk = true;
-  if (incomeAuth !== "tehsildar") {
-    incomeOk = false;
-    issues.push({
-      title: "Invalid Income Certificate Issuing Authority",
-      detail: "Certificates signed by Talathi, Sarpanch, or Gramsevak are automatically rejected. Obtain a barcode-enabled Income Certificate signed by Tehsildar / Naib Tehsildar."
-    });
-  }
-  if (incomeExpiry && incomeExpiry < today) {
-    incomeOk = false;
-    issues.push({
-      title: `Expired Income Certificate (Valid Upto: ${incomeExpiry})`,
-      detail: "Your Income Certificate has expired for the current academic/financial year. Renew via Aaple Sarkar / MahaOnline before submitting."
-    });
-  }
-  if (incomeAmount > 800000) {
-    warnings.push({
-      title: `Annual income is above ₹8,00,000 (₹${incomeAmount.toLocaleString("en-IN")})`,
-      detail: "Income limits depend on the specific scheme. Check the current official limit for the scheme you selected; this generic self-check cannot determine eligibility."
-    });
-  }
-  setStatusBadge("badge-income", incomeOk, incomeOk ? "Authority/Date OK" : "Check Authority/Date");
-
-  let nclOk = true;
-  if (nclRequired === "no" && nclRequiredByScheme) {
-    nclOk = false;
-    issues.push({
-      title: "Missing Required Non-Creamy Layer (NCL) Certificate",
-      detail: "The selected scheme requires an NCL certificate. Upload the required certificate and ensure it is valid for the current academic year."
-    });
-  } else if (nclRequired === "yes" && nclExpiry < today) {
-    nclOk = false;
-    issues.push({
-      title: `Expired Non-Creamy Layer (NCL) Certificate (${nclExpiry})`,
-      detail: "OBC / VJNT / SBC / SEBC applicants must upload a Non-Creamy Layer certificate valid through 31st March of the current academic year."
-    });
-  }
-  setStatusBadge("badge-cap", nclOk && nameOk, nclOk && nameOk ? "Ready" : "Check NCL/Name");
-
-  if (issues.length === 0 && warnings.length === 0) {
-    reportBox.innerHTML = `
-      <div class="alert-ok">
-        <h4 class="card-title">No issues found in this self-check</h4>
-        <p class="card-subtitle">This only checks the information you entered. It does not verify documents with MahaDBT or guarantee eligibility; confirm current requirements with the official scheme.</p>
-      </div>
-    `;
-  } else {
-    reportBox.innerHTML = `
-      <div class="report-panel stack-sm">
-        <div class="audit-card-head">
-          <h4 class="card-title">${issues.length > 0 ? `Found ${issues.length} Potential Issue(s)` : `${warnings.length} Item(s) to Review`}</h4>
-          <span class="badge ${issues.length > 0 ? "badge-error" : "badge-warn"}">${issues.length > 0 ? "Review Before Submitting" : "Review"}</span>
-        </div>
-        <div class="stack-sm">
-          ${issues.map(item => `
-            <div class="report-item">
-              <strong>❌ ${item.title}</strong>
-              <p class="card-subtitle">${item.detail}</p>
-            </div>
-          `).join("")}
-          ${warnings.map(w => `
-            <div class="report-item warn">
-              <strong>⚠️ ${w.title}</strong>
-              <p class="card-subtitle">${w.detail}</p>
-            </div>
-          `).join("")}
-        </div>
-      </div>
-    `;
-  }
-}
-
-function renderSyncedChecklist() {
-  const container = document.getElementById("doccheck-checklist-container");
-  const titleEl = document.getElementById("doccheck-scheme-title");
-  const saved = JSON.parse(localStorage.getItem("matchedSchemes") || "[]");
-  const selectedCategory = localStorage.getItem("matchedCategory");
-
-  if (saved.length === 0) {
-    titleEl.textContent = "Standard MahaDBT Document Verification";
+  if (schemes.length === 0) {
+    titleEl.textContent = "Document Readiness Tracker";
     container.innerHTML = `
       <div class="banner-card" style="padding:0;border:0;box-shadow:none;">
         <div>
           <h3 class="section-title">No Scheme Selected Yet in Step 1</h3>
-          <p class="card-subtitle">Go back to Tab 1 to match your exact scheme so your required document checklist syncs here automatically.</p>
+          <p class="card-subtitle">Find a scheme first to get a document list tailored to your category and answers.</p>
         </div>
         <button type="button" onclick="switchTab('wizard')" class="btn btn-ghost-indigo btn-sm">
           ← Go to Scheme Finder
@@ -691,25 +661,232 @@ function renderSyncedChecklist() {
     return;
   }
 
-  titleEl.textContent = `Pre-Flight Check for: ${saved.map(s => s.name).join(" + ")}`;
+  const now = new Date();
+  const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().split("T")[0];
+  const compressorTypes = {
+    income: "Income_Certificate",
+    domicile: "Domicile_Certificate",
+    cap: "CAP_Allotment",
+    marksheet10: "Marksheet_10th_12th",
+    marksheet12: "Marksheet_10th_12th",
+    caste: "Caste_NCL_Validity",
+    validity: "Caste_NCL_Validity",
+    ncl: "Caste_NCL_Validity"
+  };
+  const dayOptions = Array.from({ length: 31 }, (_, index) => index + 1);
+  const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const documentsByScheme = schemes.map(scheme => ({
+    scheme,
+    documents: scheme.documents.map(document => {
+      const key = `${scheme.id}:${document.id}`;
+      const stored = progress[key] || {};
+      const allowedStatuses = ["not_started", "ready", "missing", "renewal"];
+      if (document.conditional) allowedStatuses.push("not_applicable");
+      const status = allowedStatuses.includes(stored.status) ? stored.status : "not_started";
+      const expiry = typeof stored.expiry === "string" ? stored.expiry : "";
+      const requiresExpiry = document.id === "income" || document.id === "ncl";
+      const expiryParts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(expiry);
+      const expiryDate = expiryParts
+        ? new Date(Number(expiryParts[1]), Number(expiryParts[2]) - 1, Number(expiryParts[3]))
+        : null;
+      const validExpiry = Boolean(expiryParts) &&
+        expiryDate.getFullYear() === Number(expiryParts[1]) &&
+        expiryDate.getMonth() === Number(expiryParts[2]) - 1 &&
+        expiryDate.getDate() === Number(expiryParts[3]);
+      const expired = requiresExpiry && validExpiry && expiry < today;
+      const expiryMissing = requiresExpiry && status === "ready" && !validExpiry;
+      const isNotApplicable = status === "not_applicable";
+      const isReady = status === "ready" && (!requiresExpiry || (validExpiry && !expired));
+      const isAccountedFor = isReady || isNotApplicable;
+      const statusLabels = {
+        not_started: "Not started",
+        ready: "Have it",
+        missing: "Missing",
+        renewal: "Needs renewal",
+        not_applicable: "Not applicable"
+      };
+
+      return {
+        ...document,
+        key,
+        status,
+        statusLabel: expired ? "Expired — renew" : expiryMissing ? "Add expiry date" : statusLabels[status],
+        expiry,
+        validExpiry,
+        expiryDateParts: expiryParts,
+        requiresExpiry,
+        expired,
+        expiryMissing,
+        isReady,
+        isNotApplicable,
+        isAccountedFor,
+        compressorType: compressorTypes[document.id]
+      };
+    })
+  }));
+  const documents = documentsByScheme.reduce((all, group) => all.concat(group.documents), []);
+  const readyCount = documents.filter(document => document.isAccountedFor).length;
+  const pendingCount = documents.length - readyCount;
+  const nextDocument = documents.find(document => !document.isAccountedFor);
+  let nextAction = "All listed items are accounted for. Confirm the latest requirements on the official MahaDBT portal before applying.";
+  if (nextDocument) {
+    if (nextDocument.expired || nextDocument.status === "renewal") {
+      nextAction = `Renew your ${nextDocument.name}.`;
+    } else if (nextDocument.status === "missing") {
+      nextAction = `Obtain your ${nextDocument.name}.`;
+    } else if (nextDocument.expiryMissing) {
+      nextAction = `Enter the valid-until date for your ${nextDocument.name}.`;
+    } else {
+      nextAction = `Check whether you have your ${nextDocument.name}, then update its status.`;
+    }
+  }
+
+  titleEl.textContent = `Readiness Tracker for: ${schemes.map(scheme => scheme.name).join(" + ")}`;
   container.innerHTML = `
-    <h3 class="section-title" style="margin-bottom:12px;">Synced Required Documents from Step 1</h3>
+    <div class="readiness-summary">
+      <div class="readiness-summary-head">
+        <div>
+          <h3 class="section-title">Your application document progress</h3>
+          <p class="card-subtitle">${readyCount} of ${documents.length} items ready or marked not applicable · ${pendingCount} need attention</p>
+        </div>
+        <span class="badge ${pendingCount === 0 ? "badge-ok" : "badge-info"}">${pendingCount === 0 ? "All items accounted for" : `${pendingCount} remaining`}</span>
+      </div>
+      <progress class="readiness-progress" value="${readyCount}" max="${documents.length}" aria-label="Checklist items accounted for"></progress>
+      <p class="readiness-next-step"><strong>Next step:</strong> ${escapeHtml(nextAction)}</p>
+      <p class="card-subtitle">Statuses and dates are your own notes; this tracker does not inspect or verify the actual documents.</p>
+    </div>
     <div class="stack-sm">
-      ${saved.map(scheme => `
+      ${documentsByScheme.map(group => `
         <div class="synced-group">
-          <div class="eyebrow" style="margin-bottom:8px;">${scheme.name}</div>
+          <div class="eyebrow" style="margin-bottom:8px;">${escapeHtml(group.scheme.name)}</div>
           <div class="stack-sm">
-            ${getRequiredDocuments(scheme, selectedCategory).map(d => `
-              <div class="synced-row">
-                <strong>${d.name}</strong>
-                <span class="card-subtitle" style="margin:0;">${d.rule}</span>
-              </div>
+            ${group.documents.map(document => `
+              <article class="readiness-row ${document.isReady ? "is-ready" : document.isNotApplicable ? "is-not-applicable" : document.expired || document.status === "renewal" ? "needs-renewal" : ""}">
+                <div class="readiness-document">
+                  <div class="readiness-document-head">
+                    <strong>${escapeHtml(document.name)}</strong>
+                    <span class="badge ${document.isReady ? "badge-ok" : document.isNotApplicable ? "badge-neutral" : document.expired || document.status === "renewal" ? "badge-warn" : document.status === "missing" ? "badge-error" : "badge-neutral"}">${document.statusLabel}</span>
+                  </div>
+                  <p class="card-subtitle">${escapeHtml(document.rule)}</p>
+                  ${document.expiryMissing ? '<p class="readiness-help">Add the certificate expiry date before this item counts as ready.</p>' : ""}
+                  ${document.expired ? '<p class="readiness-help">This date has passed. Renew the certificate and update its expiry date.</p>' : ""}
+                  ${document.compressorType ? `<button type="button" class="btn btn-ghost-indigo btn-sm readiness-prepare" onclick="prepareDocument('${document.compressorType}')">Prepare PDF</button>` : ""}
+                </div>
+                <div class="readiness-controls">
+                  <div class="field">
+                    <label for="readiness-status-${document.key}">Your status</label>
+                    <select id="readiness-status-${document.key}" onchange="updateDocumentReadiness('${group.scheme.id}', '${document.id}', 'status', this.value)">
+                      <option value="not_started" ${document.status === "not_started" ? "selected" : ""}>Not started</option>
+                      <option value="ready" ${document.status === "ready" ? "selected" : ""}>Have it</option>
+                      <option value="missing" ${document.status === "missing" ? "selected" : ""}>Missing</option>
+                      <option value="renewal" ${document.status === "renewal" ? "selected" : ""}>Needs renewal</option>
+                      ${document.conditional ? `<option value="not_applicable" ${document.status === "not_applicable" ? "selected" : ""}>Not applicable</option>` : ""}
+                    </select>
+                  </div>
+                  ${document.requiresExpiry && document.status === "ready" ? `
+                    <div class="field">
+                      <span class="expiry-group-label" id="readiness-expiry-label-${document.key}">Valid until</span>
+                      <div class="date-entry-grid" role="group" aria-labelledby="readiness-expiry-label-${document.key}">
+                        <div class="field">
+                          <label for="readiness-expiry-${document.key}-day">Day</label>
+                          <select id="readiness-expiry-${document.key}-day" aria-label="Day" onchange="updateDocumentExpiry('${group.scheme.id}', '${document.id}')">
+                            <option value="">DD</option>
+                            ${dayOptions.map(day => {
+                              const dayValue = String(day).padStart(2, "0");
+                              return `<option value="${dayValue}" ${document.validExpiry && document.expiryDateParts[3] === dayValue ? "selected" : ""}>${dayValue}</option>`;
+                            }).join("")}
+                          </select>
+                        </div>
+                        <div class="field">
+                          <label for="readiness-expiry-${document.key}-month">Month</label>
+                          <select id="readiness-expiry-${document.key}-month" aria-label="Month" onchange="updateDocumentExpiry('${group.scheme.id}', '${document.id}')">
+                            <option value="">Month</option>
+                            ${monthNames.map((monthName, index) => {
+                              const monthValue = String(index + 1).padStart(2, "0");
+                              return `<option value="${monthValue}" ${document.validExpiry && document.expiryDateParts[2] === monthValue ? "selected" : ""}>${monthName}</option>`;
+                            }).join("")}
+                          </select>
+                        </div>
+                        <div class="field date-year-field">
+                          <label for="readiness-expiry-${document.key}-year">Year</label>
+                          <input type="number" id="readiness-expiry-${document.key}-year" min="1900" max="9999" step="1" inputmode="numeric" placeholder="YYYY" value="${document.validExpiry ? escapeHtml(document.expiryDateParts[1]) : ""}" aria-describedby="readiness-expiry-help-${document.key} readiness-expiry-error-${document.key}" onchange="updateDocumentExpiry('${group.scheme.id}', '${document.id}')" />
+                        </div>
+                      </div>
+                      <p id="readiness-expiry-help-${document.key}" class="card-subtitle">Enter the year directly using all four digits.</p>
+                      <p id="readiness-expiry-error-${document.key}" class="readiness-help hidden" role="alert"></p>
+                    </div>
+                  ` : ""}
+                </div>
+              </article>
             `).join("")}
           </div>
         </div>
       `).join("")}
     </div>
   `;
+}
+
+function updateDocumentExpiry(schemeId, documentId) {
+  const key = `${schemeId}:${documentId}`;
+  const day = document.getElementById(`readiness-expiry-${key}-day`).value;
+  const month = document.getElementById(`readiness-expiry-${key}-month`).value;
+  const yearInput = document.getElementById(`readiness-expiry-${key}-year`);
+  const year = yearInput.value.trim();
+  const errorMessage = document.getElementById(`readiness-expiry-error-${key}`);
+
+  if (!day || !month || !/^\d{4}$/.test(year) || Number(year) < 1900 || Number(year) > 9999) {
+    errorMessage.textContent = "Enter a day, month, and four-digit year. The previous saved date stays unchanged until this date is valid.";
+    errorMessage.classList.remove("hidden");
+    return;
+  }
+
+  const date = new Date(Number(year), Number(month) - 1, Number(day));
+  if (
+    date.getFullYear() !== Number(year) ||
+    date.getMonth() !== Number(month) - 1 ||
+    date.getDate() !== Number(day)
+  ) {
+    errorMessage.textContent = "That date does not exist. Check the day, month, and year; the previous saved date stays unchanged.";
+    errorMessage.classList.remove("hidden");
+    return;
+  }
+
+  errorMessage.textContent = "";
+  errorMessage.classList.add("hidden");
+  updateDocumentReadiness(schemeId, documentId, "expiry", `${year}-${month}-${day}`);
+}
+
+function updateDocumentReadiness(schemeId, documentId, field, value) {
+  const activeElementId = document.activeElement && document.activeElement.id;
+  const progress = JSON.parse(localStorage.getItem("documentReadiness") || "{}");
+  const key = `${schemeId}:${documentId}`;
+  const record = progress[key] || { status: "not_started", expiry: "" };
+  const scheme = MAHADBT_SCHEMES.find(item => item.id === schemeId);
+  const documentDefinition = scheme && scheme.documents.find(item => item.id === documentId);
+  const allowedStatuses = ["not_started", "ready", "missing", "renewal"];
+  if (documentDefinition && documentDefinition.conditional) allowedStatuses.push("not_applicable");
+
+  if (field === "status" && allowedStatuses.includes(value)) {
+    record.status = value;
+  } else if (field === "expiry") {
+    record.expiry = value;
+  } else {
+    return;
+  }
+
+  progress[key] = record;
+  localStorage.setItem("documentReadiness", JSON.stringify(progress));
+  renderDocumentReadinessTracker();
+  if (activeElementId) {
+    document.getElementById(activeElementId)?.focus({ preventScroll: true });
+  }
+}
+
+function prepareDocument(documentType) {
+  const selector = document.getElementById("compress-doc-type");
+  selector.value = documentType;
+  document.getElementById("compressor-card").scrollIntoView({ behavior: "smooth", block: "start" });
+  selector.focus({ preventScroll: true });
 }
 
 // =========================================================
@@ -1216,8 +1393,17 @@ function scorePlaybookEntry(entry, raw) {
 }
 
 function decodeErrorRemark() {
-  const raw = (document.getElementById("error-remark-input")?.value || "").toLowerCase().trim();
-  if (!raw) return;
+  const input = document.getElementById("error-remark-input");
+  const message = document.getElementById("decoder-input-message");
+  const raw = (input?.value || "").toLowerCase().trim();
+  if (!raw) {
+    message.textContent = "Enter an error, question, or portal remark to get guidance.";
+    message.classList.remove("hidden");
+    input.focus();
+    return;
+  }
+  message.textContent = "";
+  message.classList.add("hidden");
 
   const ranked = MAHADBT_ERROR_PLAYBOOK
     .map(entry => ({ entry, ...scorePlaybookEntry(entry, raw) }))
@@ -1232,7 +1418,7 @@ function decodeErrorRemark() {
       renderDecodedCard(UNKNOWN_PORTAL_ERROR_GUIDE, "keyword");
       return;
     }
-    renderClarifierCard(raw, ranked.slice(0, 3).map(r => r.entry));
+    renderClarifierCard(raw, ranked.filter(result => result.score > 0).slice(0, 3).map(result => result.entry));
     return;
   }
 
@@ -1250,8 +1436,12 @@ function renderClarifierCard(raw, suggestions) {
       <h3 id="decoder-dialog-title" class="section-title">${isMr ? "अचूक त्रुटी ओळखता आली नाही" : "Needs Clarification (No Blind Guess)"}</h3>
       <p style="margin:0;font-size:13px;">
         ${isMr
-          ? `"${escapeHtml(raw)}" साठी थेट नियम सापडला नाही. खालीलपैकी योग्य पर्याय निवडा:`
-          : `No confident rule matched "${escapeHtml(raw)}". Pick the closest specific issue below or include the error code (e.g., 100, 910, NPCI, NCL):`}
+          ? suggestions.length
+            ? `"${escapeHtml(raw)}" साठी थेट नियम सापडला नाही. खालीलपैकी योग्य पर्याय निवडा:`
+            : `"${escapeHtml(raw)}" साठी जुळणारा नियम सापडला नाही. त्रुटीचा कोड किंवा पोर्टलवरील पूर्ण टिप्पणी जोडा.`
+          : suggestions.length
+            ? `No confident rule matched "${escapeHtml(raw)}". Pick the closest specific issue below or include the error code (e.g., 100, 910, NPCI, NCL):`
+            : `No likely match was found for "${escapeHtml(raw)}". Try adding the exact error code or full portal remark.`}
       </p>
       <div class="btn-row">
         ${suggestions.map(s => `
@@ -1271,7 +1461,7 @@ function renderDecodedCard(entry, matchType = "exact", alternatives = []) {
   const isMr = decoderLang === "mr";
 
   const matchLabel =
-    matchType === "exact" ? (isMr ? "अचूक कोड/जुळणी" : "Exact Match") :
+    matchType === "exact" ? (isMr ? "नियम जुळणी" : "Rule Match") :
     matchType === "phrase" ? (isMr ? "वाक्यांश जुळणी" : "Phrase Match") :
     matchType === "preset" ? (isMr ? "निवडलेला पर्याय" : "Selected Issue") :
     (isMr ? "कीवर्ड जुळणी" : "Keyword Match");
