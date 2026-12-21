@@ -48,6 +48,7 @@
             <select id="input-category" required>
               <option value="" selected disabled>Select your category</option>
               <option value="OPEN">Open / General</option>
+              <option value="EBC">EBC (Economically Backward Class)</option>
               <option value="EWS">EWS (Economically Weaker Section)</option>
               <option value="SEBC">SEBC (Maratha Reservation)</option>
               <option value="OBC">OBC</option>
@@ -120,7 +121,7 @@
         <div class="card-header-split">
           <div>
             <h3 class="section-title">1. Scheme-Specific Document Readiness Tracker</h3>
-            <p class="card-subtitle">Check which documents you have, then use “Prepare PDF” on an item to jump to the file builder below. Add expiry dates for income and NCL certificates to catch expired or undated documents. This is your personal checklist, not official verification.</p>
+            <p class="card-subtitle">Check which documents you have, then use “Prepare PDF” on an item to jump to the file builder below. Common preparation items appear for every scheme, but applicability can vary—confirm the current official requirements. Enter expiry dates for income and NCL certificates when prompted. This is your personal checklist, not official verification.</p>
           </div>
           <span class="pill pill-indigo">Saved in this browser only</span>
         </div>
@@ -133,7 +134,7 @@
       <div id="compressor-card" class="card stack-md">
         <div class="card-header-split">
           <div>
-            <h3 class="section-title">2. MahaDBT &lt; 256 KB Auto-Compressor &amp; PDF Builder</h3>
+            <h3 class="section-title">2. Make PDF: MahaDBT &lt; 256 KB Auto-Compressor &amp; PDF Builder</h3>
             <p class="card-subtitle">Upload an image to create a PDF targeting 256 KB or less. The image is processed in your browser and is not uploaded by this app. Check the downloaded file is readable and meets the portal's current requirements.</p>
           </div>
           <span class="pill pill-indigo">Image stays on this device</span>
@@ -149,6 +150,10 @@
               <option value="CAP_Allotment">CAP Allotment Letter (PDF &lt; 256 KB)</option>
               <option value="Marksheet_10th_12th">10th / 12th Marksheet (PDF &lt; 256 KB)</option>
               <option value="Caste_NCL_Validity">Caste / NCL / Validity (PDF &lt; 256 KB)</option>
+              <option value="Gap_Certificate">Gap Certificate (PDF &lt; 256 KB)</option>
+              <option value="Ration_Card">Ration Card (PDF &lt; 256 KB)</option>
+              <option value="School_Leaving_Certificate">School Leaving Certificate (PDF &lt; 256 KB)</option>
+              <option value="College_Fee_Receipt">College Fee Receipt (PDF &lt; 256 KB)</option>
               <option value="Applicant_Photo">Passport Photo (JPEG 5 KB – 20 KB)</option>
             </select>
           </div>
@@ -161,7 +166,7 @@
 
           <div class="field">
             <button id="compress-submit-btn" type="button" onclick="processAndCompressFile()" class="btn btn-primary btn-block">
-              Compress &amp; Run OCR Scan
+              Compress, Make PDF &amp; Run OCR
             </button>
           </div>
         </div>
