@@ -7,7 +7,6 @@ const MAHADBT_SCHEMES = [
     name: "Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti Yojna (EBC)",
     department: "Directorate of Technical Education (DTE)",
     benefit: "Tuition and exam fee assistance (rates vary by eligibility and course)",
-    sourceUrl: "https://mahadbt.maharashtra.gov.in/SchemeData/SchemeData?str=E9DDFA703C38E51A7F4D327BDEB7125DE0BA4AE1C51180C272281017EBEF6F7C",
     rules: {
       categories: ["OPEN", "SEBC", "EWS"],
       maxIncome: 800000,
@@ -32,7 +31,6 @@ const MAHADBT_SCHEMES = [
     name: "Post Matric Scholarship to OBC Students",
     department: "OBC, SEBC, VJNT & SBC Welfare Department",
     benefit: "Tuition/exam fee reimbursement and maintenance allowance; amounts vary by course and institution",
-    sourceUrl: "https://mahadbt.maharashtra.gov.in/SchemeData/SchemeData?str=E9DDFA703C38E51AB02E984835E89FEFDB316E301CE6A991F41C5D42B01A7D7E",
     rules: {
       categories: ["OBC"],
       maxIncome: 250000,
@@ -56,7 +54,6 @@ const MAHADBT_SCHEMES = [
     name: "Post Matric Scholarship to VJNT Students",
     department: "VJNT, OBC and SBC Welfare Department",
     benefit: "Tuition/exam fee reimbursement and maintenance allowance; amounts vary by course and institution",
-    sourceUrl: "https://mahadbt.maharashtra.gov.in/SchemeData/SchemeData?str=E9DDFA703C38E51AFD83FFC8C5199983E26D3BE9645241F26E1947ED73B2823D",
     rules: {
       categories: ["VJNT"],
       maxIncome: 250000,
@@ -80,7 +77,6 @@ const MAHADBT_SCHEMES = [
     name: "Post Matric Scholarship to SBC Students",
     department: "VJNT, OBC and SBC Welfare Department",
     benefit: "Tuition/exam fee reimbursement and maintenance allowance; amounts vary by course and institution",
-    sourceUrl: "https://mahadbt.maharashtra.gov.in/SchemeData/SchemeData?str=E9DDFA703C38E51ABD801C85A5E1070827B2230746448BA9CCB9B577565F338F",
     rules: {
       categories: ["SBC"],
       maxIncome: 250000,
@@ -104,7 +100,6 @@ const MAHADBT_SCHEMES = [
     name: "Government of India Post-Matric Scholarship (SC)",
     department: "Social Justice and Special Assistance Department",
     benefit: "Post-matric scholarship support; coverage and amount depend on current rules",
-    sourceUrl: "https://mahadbt.maharashtra.gov.in/SchemeData/SchemeData?str=E9DDFA703C38E51ACE99921E698B1EE85995B38445F14746E1B0DD7E66FFF88B",
     rules: {
       categories: ["SC"],
       maxIncome: 250000,
@@ -126,7 +121,6 @@ const MAHADBT_SCHEMES = [
     name: "Post Matric Scholarship Scheme (Government of India) (ST)",
     department: "Tribal Development Department",
     benefit: "Post-matric scholarship and maintenance support; amounts depend on course and student status",
-    sourceUrl: "https://mahadbt.maharashtra.gov.in/SchemeData/SchemeData?str=E9DDFA703C38E51A668ED132B54E2162E54C475F826D85C79DA948301E5F7772",
     rules: {
       categories: ["ST"],
       maxIncome: 250000,
@@ -146,30 +140,74 @@ const MAHADBT_SCHEMES = [
   },
   {
     id: "panjabrao_hostel",
-    name: "Dr. Panjabrao Deshmukh Vastigruh Nirvah Bhatta Yojna",
-    department: "Directorate of Technical Education (DTE)",
-    benefit: "Hostel allowance up to ₹60,000/year, with rates varying by location",
-    sourceUrl: "https://mahadbt.maharashtra.gov.in/SchemeData/SchemeData?str=E9DDFA703C38E51A3D30C2CB15631E4E31F4E2AFF5E4258B33E89887D583052E",
+    name: "Dr. Panjabrao Deshmukh Vasatigruh Nirvah Bhatta Yojana",
+    department: "DTE (Higher & Technical Education); Medical Education courses from AY 2026–27",
+    benefit: "City-wise hostel maintenance allowance: ₹38,000–₹60,000 per year",
     rules: {
-      categories: ["OPEN", "SEBC"],
+      categories: ["OPEN", "EBC", "EWS", "SEBC"],
       maxIncome: 800000,
       admissionTypes: ["CAP"],
       hostelRequired: true
     },
     documents: [
-      { id: "domicile", name: "Maharashtra Domicile Certificate", rule: "Submit a domicile certificate as required by the current application." },
-      { id: "marksheet10", name: "SSC Marksheet and Later Marksheets", rule: "The official listing asks for the SSC marksheet and onwards." },
-      { id: "parentproof", name: "Parent Eligibility Evidence", rule: "Provide a registered labour or marginal farmer certificate; if neither applies, provide the family income certificate instead." },
-      { id: "ration", name: "Family Beneficiary Declaration", rule: "The official listing asks for an undertaking that no more than two family members receive the benefit in the current year." },
-      { id: "cap", name: "CAP Admission Document", rule: "The official listing requires a CAP-related document." },
-      { id: "hostel", name: "Hostel / PG Proof", rule: "For private hostels or PG accommodation, the official listing asks for an agreement with the owner." }
+      { id: "domicile", name: "Maharashtra Domicile Certificate", rule: "Maharashtra domicile is required for this scheme." },
+      { id: "income", name: "Annual Family Income Certificate", rule: "Annual family income must be within the scheme limit; submit the required income certificate." },
+      { id: "cap", name: "CAP Allotment Letter", rule: "Must show Admission through Centralized Admission Process (CAP)." },
+      { id: "marksheet10", name: "10th (SSC) Marksheet", rule: "Clear scan, < 256 KB PDF." },
+      { id: "marksheet12", name: "12th (HSC) / Diploma Marksheet", rule: "Clear scan, < 256 KB PDF." },
+      { id: "parentproof", name: "Alpabhudharak (Marginal Farmer) Certificate", rule: "For priority, provide this certificate if claiming marginal-farmer status; wards of registered labourers should provide applicable labour registration proof.", conditional: true },
+      { id: "ration", name: "Family Declaration (Maximum 2 Beneficiaries)", rule: "No more than two children from a family may receive the benefit." },
+      { id: "hostel", name: "PG/Hostel Agreement", rule: "Provide valid agreement or residence proof for the hostel, PG, or rented room." }
     ],
     commonTraps: [
-      "The listed DTE version specifies General or SEBC category, CAP admission, and income up to ₹8 lakh.",
-      "Allowance amount depends on location; confirm the current year's rules and required accommodation proof."
+      "Eligible categories listed here are EBC, SEBC, EWS, and Open; family income must be no more than ₹8 lakh per year.",
+      "Private/deemed universities are excluded. This prototype does not ask institution type, so verify this condition before relying on a match.",
+      "Tier 1 (Mumbai City/Suburbs, Navi Mumbai, Thane, Pune, Pimpri-Chinchwad, Nagpur): ₹60,000 (food ₹32,000; residence ₹20,000; subsistence ₹8,000).",
+      "Tier 2 (other revenue divisional cities and remaining C-class municipal areas): ₹51,000 (food ₹28,000; residence ₹15,000; subsistence ₹8,000).",
+      "Tier 3 (other districts): ₹43,000 (food ₹25,000; residence ₹12,000; subsistence ₹6,000).",
+      "Tier 4 (talukas): ₹38,000 (food ₹23,000; residence ₹10,000; subsistence ₹5,000).",
+      "DTE has used these revised rates since AY 2023–24. Medical Education courses were approved on 25 Nov 2026 (GR dated 2 Dec 2026), effective AY 2026–27.",
+      "For renewal, at least 50% attendance is required. Confirm current rates, course coverage, and proof requirements on the official portal."
     ]
   }
 ];
+
+const COMMON_SCHEME_DOCUMENTS = [
+  {
+    id: "common_ncl_certificate",
+    name: "Non-Creamy Layer (NCL) Certificate",
+    rule: "Required only for categories or schemes that ask for it; confirm applicability and enter its valid-until date.",
+    conditional: true
+  },
+  {
+    id: "common_gap_certificate",
+    name: "Gap Certificate (issued within the last 2 years)",
+    rule: "If there is a gap in education, provide a gap certificate issued within the last two years.",
+    conditional: true
+  },
+  {
+    id: "common_ration_card",
+    name: "Ration Card",
+    rule: "Keep a clear copy ready; confirm whether it is required for your scheme.",
+    conditional: true
+  },
+  {
+    id: "common_school_leaving",
+    name: "School Leaving Certificate",
+    rule: "Keep it ready as supporting education/residence proof; confirm current scheme requirements.",
+    conditional: true
+  },
+  {
+    id: "common_college_fee_receipt",
+    name: "College Fee Receipt",
+    rule: "Keep the current academic year's college fee receipt; confirm current scheme requirements.",
+    conditional: true
+  }
+];
+
+function getSchemeDocuments(scheme) {
+  return scheme.documents.concat(COMMON_SCHEME_DOCUMENTS);
+}
 
 // =========================================================
 // 2. TAB SWITCHER & MODULE 1 LOGIC
@@ -300,15 +338,14 @@ document.getElementById("eligibility-form").addEventListener("submit", function 
           <span class="badge badge-warn">Possible match from prototype rules</span>
           <h3 class="card-title" style="margin-top:8px;">${scheme.name}</h3>
           <p class="card-subtitle">Department: <strong>${scheme.department}</strong></p>
-          ${scheme.sourceUrl ? `<a class="official-scheme-link" href="${scheme.sourceUrl}" target="_blank" rel="noopener noreferrer">Official scheme reference (MahaDBT 1.0 catalogue) ↗</a>` : ""}
         </div>
         <div class="scheme-benefit">Benefit: ${scheme.benefit}</div>
       </div>
 
       <div style="margin-top:14px;">
-        <h4 class="audit-label">Required Documents &amp; MahaDBT Rules</h4>
+        <h4 class="audit-label">Scheme Documents &amp; Common Preparation Items</h4>
         <ul class="checklist">
-          ${scheme.documents.map(doc => `
+          ${getSchemeDocuments(scheme).map(doc => `
             <li class="checklist-item">
               <input type="checkbox" />
               <div>
@@ -671,20 +708,25 @@ function renderDocumentReadinessTracker() {
     marksheet12: "Marksheet_10th_12th",
     caste: "Caste_NCL_Validity",
     validity: "Caste_NCL_Validity",
-    ncl: "Caste_NCL_Validity"
+    ncl: "Caste_NCL_Validity",
+    common_ncl_certificate: "Caste_NCL_Validity",
+    common_gap_certificate: "Gap_Certificate",
+    common_ration_card: "Ration_Card",
+    common_school_leaving: "School_Leaving_Certificate",
+    common_college_fee_receipt: "College_Fee_Receipt"
   };
   const dayOptions = Array.from({ length: 31 }, (_, index) => index + 1);
   const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const documentsByScheme = schemes.map(scheme => ({
     scheme,
-    documents: scheme.documents.map(document => {
+    documents: getSchemeDocuments(scheme).map(document => {
       const key = `${scheme.id}:${document.id}`;
       const stored = progress[key] || {};
       const allowedStatuses = ["not_started", "ready", "missing", "renewal"];
       if (document.conditional) allowedStatuses.push("not_applicable");
       const status = allowedStatuses.includes(stored.status) ? stored.status : "not_started";
       const expiry = typeof stored.expiry === "string" ? stored.expiry : "";
-      const requiresExpiry = document.id === "income" || document.id === "ncl";
+      const requiresExpiry = document.id === "income" || document.id === "ncl" || document.id === "common_ncl_certificate";
       const expiryParts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(expiry);
       const expiryDate = expiryParts
         ? new Date(Number(expiryParts[1]), Number(expiryParts[2]) - 1, Number(expiryParts[3]))
